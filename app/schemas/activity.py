@@ -1,10 +1,11 @@
 from datetime import datetime, timezone
 from enum import Enum
+from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
-
 from app.activity_vocabulary import CATEGORY_ALIASES, EMOTION_ALIASES, resolve_id
+from app.schemas.interests import TagId, TagRead
 
 
 class LocationType(str, Enum):
@@ -22,6 +23,10 @@ class ActivityCreate(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     activity_name: str = Field(alias="activityName", min_length=1, max_length=100)
+    catalog_activity_id: Annotated[int, Field(strict=True, gt=0, le=2_147_483_647)] | None = Field(
+        default=None, alias="catalogActivityId",
+    )
+    tag_ids: list[TagId] = Field(default_factory=list, alias="tagIds")
     date: datetime
     categories: list[str] = Field(min_length=1)
     location_type: LocationType = Field(alias="locationType")
@@ -33,6 +38,13 @@ class ActivityCreate(BaseModel):
     likes: str | None = Field(default=None, max_length=200)
     dislikes: str | None = Field(default=None, max_length=200)
     notes: str | None = Field(default=None, max_length=300)
+
+    @field_validator("tag_ids")
+    @classmethod
+    def tag_ids_must_be_unique(cls, values: list[int]) -> list[int]:
+        if len(values) != len(set(values)):
+            raise ValueError("Tag IDs must be unique")
+        return values
 
     @field_validator("activity_name")
     @classmethod
@@ -77,6 +89,8 @@ class ActivityRead(BaseModel):
 
     id: int
     activity_name: str = Field(alias="activityName")
+    catalog_activity_id: int | None = Field(alias="catalogActivityId")
+    tags: list[TagRead]
     date: datetime
     categories: list[str]
     location_type: LocationType = Field(alias="locationType")

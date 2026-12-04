@@ -42,11 +42,35 @@ docker compose up -d db
 
 Compose zapisuje dane w nazwanym wolumenie `postgres_data`.
 
-### Zastosuj migracje i uruchom API
+### Zastosuj migracje
 
 ```bash
 source .venv/bin/activate
 alembic upgrade head
+alembic current
+```
+
+Oczekiwana rewizja bieżącej aplikacji to `20261122_08 (head)`. Przed
+aktualizacją istniejącej bazy wykonaj zweryfikowaną kopię i sprawdź na jej
+odtworzeniu przejście przez brakujące rewizje. Instrukcje poniżej opisują
+osobno migracje słownika i właścicieli wpisów.
+
+### Przygotuj katalog
+
+**Nowa baza z pustym katalogiem.** Po migracjach załaduj bieżący zestaw
+168 pozycji:
+
+```bash
+python -m scripts.import_catalog
+```
+
+**Istniejąca baza z zaimportowanym katalogiem.** Jeżeli zawiera starszą
+wersję katalogu, użyj procedury [aktualizacji istniejącego katalogu](#aktualizacja-istniejącego-katalogu).
+Świeży import bieżącego zestawu nie wymaga uruchamiania skryptu rewizji.
+
+### Uruchom API
+
+```bash
 python -m uvicorn app.main:app --reload
 ```
 
@@ -134,12 +158,149 @@ Odtworzona baza jest osobnym punktem przywracania. Jeżeli od czasu wykonania
 kopii dodano lub edytowano wpisy, uwzględnij je przed przełączeniem aplikacji
 na odtworzoną bazę.
 
+## Rejestracja i logowanie lokalne
+
+Rewizja `20261120_04` dodaje tabele `users` i `auth_sessions`. Nie przypisuje
+istniejących aktywności do kont. Jeśli baza jest jeszcze przed `20261120_03`,
+zwykłe `upgrade` uruchomi też wcześniejszą migrację słownika. Do testu kont
+użyj osobnej bazy, żeby zachować istniejące rekordy demonstracyjne.
+
+### Osobna baza do testu na symulatorze iOS
+
+W katalogu `activity_app_backend`, z uruchomioną lokalną usługą PostgreSQL z
+Docker Compose i skonfigurowanym `.env`, wykonaj poniższe kroki. Baza
+`activity_app_auth_test` musi być nowa. Używaj wyłącznie fikcyjnego e-maila
+i hasła przeznaczonego do tego testu.
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+docker compose exec -T db sh -ec '
+  export PGPASSWORD="$POSTGRES_PASSWORD"
+  exec createdb -h 127.0.0.1 -U "$POSTGRES_USER" activity_app_auth_test
+'
+```
+
+Po pomyślnym utworzeniu nowej bazy w tym samym terminalu przełącz adres,
+uruchom migracje i FastAPI na adresie dostępnym lokalnie na Macu:
+
+```bash
+export DATABASE_URL="$(python - <<'PYCODE'
+from dotenv import dotenv_values
+from sqlalchemy.engine import make_url
+
+url = make_url(dotenv_values(".env")["DATABASE_URL"])
+print(url.set(database="activity_app_auth_test").render_as_string(hide_password=False))
+PYCODE
+)"
+python -m alembic upgrade head &&
+python -m alembic current &&
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --no-proxy-headers
+```
+
+Wynik `alembic current` powinien wskazywać `20261122_08 (head)`. Jeśli chcesz
+sprawdzić również katalog i rekomendacje, zaimportuj katalog zgodnie z
+instrukcją dla nowej bazy, używając tego samego testowego `DATABASE_URL`.
+
+W osobnym terminalu, w katalogu `activity_app`:
+
+```bash
+open -a Simulator
+flutter pub get
+flutter devices
+DEVICE_ID="WKLEJ_ID_SYMULATORA_Z_LISTY"
+flutter run -d "$DEVICE_ID" --dart-define=API_BASE_URL=http://localhost:8001
+```
+
+1. Wybierz „Utwórz konto”, podaj testowy adres e-mail oraz hasło od 12 do
+   128 znaków. Rejestracja wraca do ekranu logowania.
+2. Wpisz błędne hasło, a potem poprawne. Po pierwszym poprawnym logowaniu
+   zapisz lub pomiń quiz zainteresowań, aby przejść do ekranu głównego.
+   Zamknij i ponownie uruchom aplikację, aby sprawdzić odczyt tokenu
+   z Keychain i weryfikację sesji przez `/auth/me`.
+3. Przejdź do „Ustawienia” → „Wyloguj się” i potwierdź. Po ponownym
+   uruchomieniu aplikacja powinna pokazać formularz logowania.
+
+Flutter zezwala na HTTP dla logowania wyłącznie w lokalnym debug buildzie.
+Backend ma pozostać dostępny tylko lokalnie. Po zakończeniu pracy zamknij
+terminal lub użyj `unset DATABASE_URL`, by wyjść z konfiguracji bazy testowej.
+
+### Zakres ochrony
+
+- `POST /auth/register` zwraca `202` zarówno dla nowego, jak i istniejącego
+  adresu. `POST /auth/login` zwraca sesję albo ogólny błąd `401`.
+- `GET /auth/me` i `POST /auth/logout` wymagają ważnego tokenu Bearer.
+  Sesja wygasa po 24 godzinach, a wylogowanie usuwa ją po stronie serwera.
+  Backend zapisuje wyłącznie skrót tokenu i hash Argon2id hasła.
+- Limity w jednym procesie obejmują 20 prób logowania na minutę z IP, 5 na
+  minutę dla pary IP i e-mail oraz 10 rejestracji na godzinę z IP.
+  Weryfikacja adresu przez e-mail, reset hasła i współdzielony limiter
+  wymagają osobnego etapu.
+- `POST /activities`, `GET /activities`, `GET /activities/{id}`,
+  `DELETE /activities/{id}`, `GET /statistics`
+  i `POST /recommendations/generate` wymagają Bearer. Każde konto widzi
+  wyłącznie własne wpisy. Cudzy, archiwalny lub brakujący wpis zwraca `404`.
+
+## Migracja właścicieli aktywności
+
+Rewizja `20261121_05` ma poprzednika `20261120_04`. Zachowuje wszystkie
+dotychczasowe wpisy z ich ID i treścią, oznaczając je jako archiwalne
+(`is_archived = true`, `user_id = NULL`). Nowe wpisy z API otrzymują ID
+użytkownika z sesji. Importer demo tworzy wpisy archiwalne. Archiwum jest
+pomijane we wszystkich trasach dostępnych dla użytkowników.
+
+1. Zatrzymaj API, importer i inne procesy zapisujące. Zrób świeżą, zweryfikowaną
+   kopię według sekcji „Kopia przed uruchomieniem” powyżej. Zanotuj rewizję,
+   liczbę wpisów i ich ID. Przy 41 wpisach oczekiwane jest 41 w archiwum.
+2. Najpierw przećwicz kroki na kopii bazy. Do wykonania samej rewizji izolacji
+   baza musi być na `20261120_04`. Na starszej rewizji polecenie `upgrade`
+   wykona także migracje pośrednie, w tym normalizację słownika, jeśli
+   `20261120_03` jeszcze nie zastosowano. Zdecyduj o tym osobno przed zmianą
+   bazy z istniejącymi danymi.
+3. W katalogu backendu wskaż właściwą bazę w `DATABASE_URL` i uruchom:
+
+   ```bash
+   source .venv/bin/activate
+   python -m alembic current
+   python -m alembic upgrade 20261121_05
+   python -m alembic current
+   ```
+
+4. Przed ponownym uruchomieniem API sprawdź, czy rewizja to `20261121_05`
+   oraz czy zgadzają się liczność i ID. W PostgreSQL wykonaj:
+
+   ```sql
+   SELECT count(*) AS total,
+          count(*) FILTER (WHERE is_archived AND user_id IS NULL) AS archived,
+          count(*) FILTER (WHERE NOT is_archived AND user_id IS NOT NULL) AS owned
+   FROM activities;
+   ```
+
+   Bezpośrednio po migracji `total` i `archived` mają być równe liczbie
+   sprzed migracji, a `owned` ma wynosić 0.
+5. Uruchom backend i Fluttera z tej samej wersji zmian. Przetestuj dwa nowe
+   konta i potwierdź, że oba startują z pustą historią. Po dodaniu wpisu
+   z A sprawdź listę i statystyki B. Przy problemie zatrzymaj API i
+   odtwórz kopię w osobnej bazie. Rewizja blokuje downgrade usuwający
+   właścicieli. Nie uruchamiaj starej, otwartej wersji API na bazie
+   zawierającej wpisy przypisane do kont.
+
 ## API aktywności
 
 - `POST /activities` — utworzenie aktywności (odpowiedź `201`).
 - `GET /activities` — lista od najnowszej aktywności.
 - `GET /activities/{id}` — szczegóły albo `404`.
 - `DELETE /activities/{id}` — usunięcie (odpowiedź `204`) albo `404`.
+- `GET /catalog/activities` — aktywne pozycje katalogu; obsługuje parametry
+  `q` (wyszukiwanie po nazwie) i `category` (identyfikator kategorii lub jej
+  polska nazwa). Wyszukiwanie nie rozróżnia wielkości liter ani polskich znaków.
+
+Trasy wymagają tokenu Bearer. Pozycja katalogowa zawiera kategorie, tagi,
+dostępne lokalizacje i rodzaje towarzystwa, orientacyjny czas oraz informację
+o grupie wariantów. `POST /activities` nadal przyjmuje dotychczasowe dane;
+opcjonalne `catalogActivityId` wiąże wpis z aktywną pozycją katalogu, a
+`tagIds` przypisuje tagi słownika do aktywności własnej. Wpis zachowuje
+podaną nazwę, oceny i kontekst wykonania.
 
 Daty wejściowe muszą zawierać strefę czasową i nie mogą wskazywać przyszłości;
 wartości są przechowywane jako daty ze strefą czasową.
@@ -169,129 +330,79 @@ Otwórz <http://127.0.0.1:8000/docs>, rozwiń `POST /activities`, wybierz
 }
 ```
 
-`ActivityEntry` we Flutterze ma pola `rating` i `emotions`, których obecny
-formularz dodawania jeszcze nie zbiera (używa `pleasure`). Formularz zapisuje
-też `company`/`place`, podczas gdy model definiuje `companyType`/`locationType`.
-API odzwierciedla model `ActivityEntry`; Flutter nie jest modyfikowany w tym
-etapie. Wartości enumów to `indoor`, `outdoor`, `mixed` dla lokalizacji oraz
-`alone`, `withOthers` dla towarzystwa.
+Formularz Fluttera wysyła `rating`, `emotions`, `companyType` i
+`locationType`. Wartości lokalizacji to `indoor`, `outdoor`, `mixed`,
+a wartości towarzystwa to `alone`, `withOthers`.
 
-## Generowanie rekomendacji i porównanie modeli
+## Preferencje quizu zainteresowań
 
-`POST /recommendations/generate` korzysta z istniejącego profilu
-`GET /recommendation-profile` i tego samego promptu `v3` dla obu dostawców.
-Domyślnie używany jest model z `RECOMMENDATION_DEFAULT_MODEL`; opcjonalny query
-parameter `model` pozwala wybrać jeden ze skonfigurowanych modeli:
-`gemini-3.5-flash-lite` lub `openai/gpt-oss-20b` (Groq). Odpowiedź obu zawiera
-dokładnie trzy nowe aktywności/hobby z polami `name`, `category` i `reason`.
-Wyniki są walidowane wspólnie: muszą zawierać trzy pozycje, niepuste wartości,
-unikalne nazwy i nie mogą powtarzać aktywności z profilu.
-
-Ustaw oba klucze w lokalnym `.env` (nigdy nie commituj tego pliku):
-
-```dotenv
-GEMINI_API_KEY=your-google-ai-api-key
-GEMINI_MODEL=gemini-3.5-flash-lite
-GROQ_API_KEY=your-groq-api-key
-GROQ_MODEL=openai/gpt-oss-20b
-GROQ_MAX_OUTPUT_TOKENS=4096
-RECOMMENDATION_DEFAULT_MODEL=gemini-3.5-flash-lite
-RECOMMENDATION_PROMPT_VERSION=v3
-RECOMMENDATION_TEMPERATURE=0.4
-RECOMMENDATION_TOP_P=0.9
-RECOMMENDATION_MAX_OUTPUT_TOKENS=1200
-RECOMMENDATION_TIMEOUT_MS=30000
-```
-
-`RECOMMENDATION_MAX_OUTPUT_TOKENS` pozostaje ustawieniem Gemini. Groq używa
-osobnego `GROQ_MAX_OUTPUT_TOKENS` (domyślnie `4096` dla GPT-OSS-20B); wartość
-faktycznie użyta przez wybrany model jest zwracana w `generationConfig`.
-Wersja promptu i parametry generowania są zapisywane z wynikami eksperymentu.
-Oba modele korzystają z tego samego profilu i promptu v3. Groq GPT-OSS-20B
-używa strict JSON Schema, a odpowiedzi obu modeli przechodzą tę samą walidację
-po stronie API.
-
-W Swagger UI (`/docs`) rozwiń `POST /recommendations/generate`. Pole `model` jest
-opcjonalne; pozostawienie go pustego użyje modelu domyślnego. Możesz też wybrać
-konkretny model przez `curl`:
-
-```bash
-curl -X POST 'http://127.0.0.1:8000/recommendations/generate?model=gemini-3.5-flash-lite'
-curl -X POST 'http://127.0.0.1:8000/recommendations/generate?model=openai%2Fgpt-oss-20b'
-```
-
-Odpowiedź zawiera `model`, `promptVersion`, `generationConfig`, `elapsedMs` i
-`recommendations`, np. Dla Groq log serwera rejestruje również `attempts`,
-`failed_attempts` i `retries`, żeby można było porównać niezawodność generowania.
+Chronione przez Bearer endpointy `GET` i `PUT /users/me/interest-preferences`
+obsługują odpowiedzi quizu jako pary `{kind, value}`. Przykładowy zapis:
 
 ```json
 {
-  "model": "openai/gpt-oss-20b",
-  "promptVersion": "v3",
-  "generationConfig": {
-    "temperature": 0.4,
-    "top_p": 0.9,
-    "max_output_tokens": 4096
-  },
-  "elapsedMs": 820,
-  "recommendations": [
-    {
-      "name": "Fotografia przyrodnicza",
-      "category": "Kreatywność",
-      "reason": "W historii często pojawiają się spacery na zewnątrz; fotografia może połączyć ruch z kreatywnością."
-    },
-    {
-      "name": "Obserwowanie ptaków",
-      "category": "Relaks",
-      "reason": "Profil zawiera pozytywne oceny spokojnych aktywności na świeżym powietrzu."
-    },
-    {
-      "name": "Warsztaty ceramiczne",
-      "category": "Kreatywność",
-      "reason": "Rysowanie jest wykonywane wielokrotnie, a profil pokazuje zainteresowanie aktywnościami twórczymi."
-    }
+  "features": [
+    {"kind": "tag", "value": "nature"},
+    {"kind": "category", "value": "physical_activity"},
+    {"kind": "location", "value": "outdoor"},
+    {"kind": "company", "value": "withOthers"}
   ]
 }
 ```
 
-To jedynie przykład formatu — nie rzeczywista odpowiedź modelu. Rzeczywista
-odpowiedź nie obiecuje poprawy nastroju. Brak klucza zwraca `503`, limit API
-`429`, timeout `504`, a błąd lub niepoprawne dane modelu `502`.
+`features: null` oznacza pominięcie quizu: kończy onboarding bez zmian
+preferencji. Pusta lista jawnie czyści odpowiedzi quizu. Zapis zastępuje tylko
+wartości reprezentowane przez 15 odpowiedzi; pozostałe historyczne tagi i
+preferencje cechowe pozostają zachowane. Migracja `20261122_08` przenosi dawne
+`at_home`, `fresh_air` i `social` odpowiednio do preferencji lokalizacji i
+towarzystwa.
 
-Przy błędzie sprawdź terminal, w którym działa Uvicorn. Serwis zapisuje wpis
-`Gemini request failed` lub `Groq request failed` z kategorią
-(`authentication`, `model_unavailable`, `rate_limit`, `timeout`, `network`,
-`provider_unavailable`, `response_validation` lub `client_error`), typem
-wyjątku, kodem HTTP dostawcy (jeśli API go zwróciło), statusem i bezpiecznym
-komunikatem diagnostycznym.
-Odpowiedź HTTP zawiera jedynie ogólny opis. Klucz, nagłówki autoryzacji,
-odpowiedź modelu i profil użytkownika nie są logowane.
+## Rekomendacje katalogowe
 
-Uruchamiaj serwer bez wyciszania logów, aby zobaczyć diagnostykę:
+`POST /recommendations/generate` wymaga tokenu Bearer i zwraca od zera do
+trzech pozycji z aktywnego katalogu na podstawie historii i preferencji
+bieżącego konta, w tym odpowiedzi quizu kategorii, tagów, miejsca i
+towarzystwa. Zwracane pola to `name`, `category` (angielski identyfikator
+kategorii), `reason` oraz `catalogActivityId`. Pusty katalog zwraca
+`200` z `{"recommendations":[]}`. Trasa korzysta z katalogu i preferencji użytkownika
+w schemacie z rewizji `20261122_08`.
+
+### Aktualizacja istniejącego katalogu
+
+Nie używaj importera do aktualizacji zmienionej treści istniejących pozycji.
+Do zatwierdzonej rewizji służy osobny skrypt, który nie czyta `.env`, wymaga
+jawnego adresu PostgreSQL, blokuje tabele katalogu i wykonuje zmiany w jednej
+transakcji. Aktualizuje istniejące rekordy bez zmiany ich ID, zachowuje
+historyczne powiązania, oznacza wycofane pozycje jako nieaktywne i dodaje
+zamienniki z nowymi kodami. Stan niezgodny z bazową lub już zastosowaną rewizją
+jest odrzucany bez zmian.
+
+Przed zastosowaniem wykonaj i zweryfikuj kopię zapasową bazy. Najpierw sprawdź
+stan. Uruchom tryb `--apply`, gdy kontrola zwróci `ready`. Stan
+`already_applied` oznacza, że aktualizacja została już wykonana:
 
 ```bash
-python -m uvicorn app.main:app --reload --log-level info
+python -m scripts.revise_catalog --database-url "$CATALOG_REVISION_DATABASE_URL" --check
+python -m scripts.revise_catalog --database-url "$CATALOG_REVISION_DATABASE_URL" --apply
+python -m scripts.revise_catalog --database-url "$CATALOG_REVISION_DATABASE_URL" --check
 ```
 
-## Analiza historii i profil rekomendacyjny
+`CATALOG_REVISION_DATABASE_URL` ustaw lokalnie na docelową bazę; nie zapisuj
+adresu ani poświadczeń w repozytorium. Rewizja nie wymaga migracji schematu.
 
-Analiza wykonywana jest w Pythonie na wszystkich wpisach bazy, ponieważ na tym
-etapie nie ma uwierzytelniania ani przypisania aktywności do użytkowników. Nie
-jest to bezpieczna obsługa wielu użytkowników. Obliczenia opisują obserwowane
-zależności; nie dowodzą, że aktywność spowodowała zmianę samopoczucia.
+W Swagger UI wybierz „Authorize” i użyj tokenu z `POST /auth/login`.
+
+## Analiza historii
 
 - `GET /statistics` — liczby wpisów i unikalnych aktywności/kategorii, statystyki
   aktywności, kategorii i kontekstów, rozkład `moodAfter` oraz średnia zmiana
-  nastroju `moodAfter - moodBefore`.
-- `GET /recommendation-profile` — zwięzły profil danych wejściowych dla przyszłego
-  modułu rekomendacji LLM, bez wywoływania LLM.
+  nastroju `moodAfter - moodBefore` dla uwierzytelnionego użytkownika.
 
 Każda średnia ma pola `mean` i `observations`. Przy braku obserwacji `mean` ma
 wartość `null`, a zbiory są puste. Kategorie wielokrotnego wyboru są liczone
 osobno dla każdej kategorii w danym wpisie. Rozkład `moodAfter` zawiera tylko
-zaobserwowane wartości. Ranking profilu zawiera maksymalnie pięć pozycji i
-pomija grupy z mniej niż dwiema obserwacjami; pozostałe średnie i liczebności są
-zwracane bez wag ani łącznego wyniku preferencji.
+zaobserwowane wartości. Obliczenia opisują zaobserwowane zależności, ale nie
+dowodzą, że aktywność spowodowała zmianę samopoczucia.
 
 Przykładowa odpowiedź `GET /statistics`:
 
@@ -346,78 +457,6 @@ Przykładowa odpowiedź `GET /statistics`:
   "meanMoodChange": {"mean": 1.0, "observations": 2}
 }
 ```
-
-Przykładowy kształt odpowiedzi `GET /recommendation-profile` (rankingi pokazują
-grupy z co najmniej dwiema obserwacjami):
-
-```json
-{
-  "summary": {
-    "totalEntries": 1,
-    "distinctActivities": 1,
-    "distinctCategories": 1,
-    "meanMoodChange": {"mean": 1.0, "observations": 1}
-  },
-  "dataVolume": {
-    "totalEntries": 1,
-    "distinctActivities": 1,
-    "distinctCategories": 1,
-    "minimumObservationsForRankings": 2
-  },
-  "frequentlyPerformed": [{"activityName": "Spacer", "occurrences": 1}],
-  "activityPreferences": {
-    "highestMoodAfter": [],
-    "lowestMoodAfter": [],
-    "highestRating": [],
-    "lowestRating": []
-  },
-  "categoryPreferences": {
-    "highestMoodAfter": [],
-    "lowestMoodAfter": [],
-    "highestRating": [],
-    "lowestRating": []
-  },
-  "contextPreferences": {
-    "categories": {
-      "highestMoodAfter": [],
-      "lowestMoodAfter": [],
-      "highestRating": [],
-      "lowestRating": []
-    },
-    "locationTypes": {
-      "highestMoodAfter": [],
-      "lowestMoodAfter": [],
-      "highestRating": [],
-      "lowestRating": []
-    },
-    "companyTypes": {
-      "highestMoodAfter": [],
-      "lowestMoodAfter": [],
-      "highestRating": [],
-      "lowestRating": []
-    }
-  },
-  "userStatements": [
-    {
-      "activityName": "Spacer",
-      "likes": "Lubię świeże powietrze.",
-      "dislikes": null
-    }
-  ],
-  "existingActivities": [{"activityName": "Spacer", "occurrences": 1}],
-  "limitations": [
-    "Profil obejmuje wszystkie wpisy w bazie; aktywności nie są przypisane do użytkowników.",
-    "Zwracane są zaobserwowane zależności, a nie wpływ przyczynowy.",
-    "Oceny są samoopisowe i mogą zależeć od nieujętego kontekstu.",
-    "Rankingi wymagają co najmniej 2 obserwacji; rzadsze grupy są pomijane.",
-    "Profil nie przewiduje przyszłego nastroju ani wyniku rekomendacji."
-  ]
-}
-```
-
-Pola `likes` i `dislikes` są zwracane jako dosłowne wypowiedzi przy wpisach,
-bez interpretacji. `existingActivities` pozwala przyszłemu modułowi unikać
-proponowania aktywności już obecnych w historii.
 
 ### Dane demonstracyjne
 

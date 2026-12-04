@@ -1,21 +1,27 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from app.api.routes.auth import CurrentUser
 from app.db.session import get_db
-from app.schemas.recommendations import GeneratedRecommendations
-from app.services.analytics import build_recommendation_profile
-from app.services.gemini import (
-    RecommendationGenerator,
-    get_recommendation_generator,
-)
+from app.schemas.recommendations import CatalogRecommendationRead, CatalogRecommendationsResponse
+from app.services.catalog_recommendations import recommend_catalog_activities
 
 router = APIRouter(prefix="/recommendations", tags=["recommendations"])
 
 
-@router.post("/generate", response_model=GeneratedRecommendations)
+@router.post("/generate", response_model=CatalogRecommendationsResponse)
 def generate_recommendations(
+    user: CurrentUser,
     db: Session = Depends(get_db),
-    generator: RecommendationGenerator = Depends(get_recommendation_generator),
-) -> GeneratedRecommendations:
-    profile = build_recommendation_profile(db)
-    return generator.generate(profile)
+) -> CatalogRecommendationsResponse:
+    return CatalogRecommendationsResponse(
+        recommendations=[
+            CatalogRecommendationRead(
+                catalog_activity_id=item.catalog_activity_id,
+                name=item.name,
+                category=item.category,
+                reason=item.reason,
+            )
+            for item in recommend_catalog_activities(db, user.id)
+        ]
+    )

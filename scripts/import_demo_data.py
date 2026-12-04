@@ -131,6 +131,7 @@ def build_demo_entries() -> list[ActivityEntry]:
         for occurrence in range(4):
             entries.append(
                 ActivityEntry(
+                    is_archived=True,
                     activity_name=activity["name"],
                     date=start
                     + timedelta(days=activity_index * 18 + occurrence * 40),

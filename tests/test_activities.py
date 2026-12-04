@@ -3,6 +3,9 @@ import pytest
 from app.models.activity import ActivityEntry
 
 
+pytestmark = pytest.mark.usefixtures("authenticated_user")
+
+
 def test_create_and_read_activity(client, valid_activity, db_session):
     response = client.post("/activities", json=valid_activity)
 

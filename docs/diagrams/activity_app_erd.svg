@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="980" viewBox="0 0 1920 980" role="img" aria-labelledby="title description">
+  <title id="title">ERD bazy Activity App</title>
+  <desc id="description">Uproszczony diagram relacyjny użytkowników, aktywności, katalogu, tagów i preferencji.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#667085"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #20283a; }
+      .entity { fill: #ffffff; stroke: #cbd3df; stroke-width: 2; rx: 12; }
+      .header-user { fill: #eadcf7; }
+      .header-log { fill: #dceafb; }
+      .header-catalog { fill: #dcefe5; }
+      .header-shared { fill: #e8ebf0; }
+      .entity-title { font-size: 19px; font-weight: 700; }
+      .field { font-size: 15px; }
+      .relationship { fill: none; stroke: #667085; stroke-width: 2.4; marker-end: url(#arrow); }
+      .junction { fill: none; stroke: #667085; stroke-width: 2.2; stroke-dasharray: 7 6; marker-end: url(#arrow); }
+      .relation-label { font-size: 13px; font-weight: 700; fill: #475467; }
+      .small { font-size: 13px; fill: #667085; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="980" fill="#f7f8fb"/>
+
+  <!-- Relacje: strzałka prowadzi do tabeli zależnej; linie przerywane dotyczą tabel łącznikowych. -->
+  <path class="relationship" d="M 215 325 V 400"/>
+  <path class="relationship" d="M 380 220 H 460"/>
+  <path class="relationship" d="M 380 282 H 420 V 440 H 460"/>
+  <path class="relationship" d="M 380 310 H 410 V 955 H 870 V 650 H 900"/>
+  <path class="relationship" d="M 880 225 H 820"/>
+  <path class="relationship" d="M 1060 695 V 770"/>
+  <path class="relationship" d="M 1500 260 V 320"/>
+  <path class="relationship" d="M 1500 540 V 600"/>
+  <path class="relationship" d="M 1740 430 H 1790 V 95 H 840 V 400 H 900"/>
+  <path class="junction" d="M 1160 230 H 1300 V 840 H 1220"/>
+  <path class="junction" d="M 1160 270 H 1325 V 880 H 1350"/>
+  <path class="junction" d="M 1350 500 H 1335 V 880 H 1350"/>
+
+  <text class="relation-label" x="228" y="368">user_id</text>
+  <text class="relation-label" x="395" y="210">user_id</text>
+  <text class="relation-label" x="428" y="385">user_id</text>
+  <text class="relation-label" x="585" y="945">user_id</text>
+  <text class="relation-label" x="825" y="212">tag_id</text>
+  <text class="relation-label" x="1070" y="738">activity_id</text>
+  <text class="relation-label" x="1500" y="90">catalog_activity_id</text>
+  <text class="relation-label" x="1512" y="294">group_id</text>
+  <text class="relation-label" x="1512" y="575">catalog_activity_id</text>
+  <text class="relation-label" x="1195" y="680">catalog_activity_id</text>
+  <text class="relation-label" x="1235" y="812">tag_id</text>
+  <text class="relation-label" x="1284" y="870">tag_id</text>
+
+  <!-- users -->
+  <g>
+    <rect class="entity" x="50" y="125" width="330" height="200"/>
+    <path class="header-user" d="M 62 125 H 368 Q 380 125 380 137 V 166 H 50 V 137 Q 50 125 62 125 Z"/>
+    <text class="entity-title" x="68" y="153">users</text>
+    <text class="field" x="68" y="190">PK  id UUID</text>
+    <text class="field" x="68" y="212">UQ  email VARCHAR(254)</text>
+    <text class="field" x="68" y="234">password_hash VARCHAR(255)</text>
+    <text class="field" x="68" y="256">created_at TIMESTAMPTZ</text>
+    <text class="field" x="68" y="278">status VARCHAR(16)</text>
+    <text class="field" x="68" y="300">interests_onboarding_completed BOOLEAN</text>
+  </g>
+
+  <!-- auth_sessions -->
+  <g>
+    <rect class="entity" x="50" y="400" width="330" height="135"/>
+    <path class="header-shared" d="M 62 400 H 368 Q 380 400 380 412 V 441 H 50 V 412 Q 50 400 62 400 Z"/>
+    <text class="entity-title" x="68" y="428">auth_sessions</text>
+    <text class="field" x="68" y="465">PK  token_digest VARCHAR(64)</text>
+    <text class="field" x="68" y="487">FK  user_id UUID</text>
+    <text class="field" x="68" y="509">expires_at TIMESTAMPTZ</text>
+  </g>
+
+  <!-- user_tag_preferences -->
+  <g>
+    <rect class="entity" x="460" y="150" width="360" height="145"/>
+    <path class="header-user" d="M 472 150 H 808 Q 820 150 820 162 V 191 H 460 V 162 Q 460 150 472 150 Z"/>
+    <text class="entity-title" x="478" y="178">user_tag_preferences</text>
+    <text class="field" x="478" y="215">PK, FK  user_id UUID</text>
+    <text class="field" x="478" y="239">PK, FK  tag_id INTEGER</text>
+    <text class="small" x="478" y="269">PK złożony: (user_id, tag_id)</text>
+  </g>
+
+  <!-- user_feature_preferences -->
+  <g>
+    <rect class="entity" x="460" y="375" width="360" height="145"/>
+    <path class="header-user" d="M 472 375 H 808 Q 820 375 820 387 V 416 H 460 V 387 Q 460 375 472 375 Z"/>
+    <text class="entity-title" x="478" y="403">user_feature_preferences</text>
+    <text class="field" x="478" y="440">PK, FK  user_id UUID</text>
+    <text class="field" x="478" y="462">PK  kind VARCHAR(16)</text>
+    <text class="field" x="478" y="484">PK  value VARCHAR(32)</text>
+    <text class="small" x="478" y="508">PK złożony: (user_id, kind, value)</text>
+  </g>
+
+  <!-- tags -->
+  <g>
+    <rect class="entity" x="880" y="140" width="280" height="155"/>
+    <path class="header-shared" d="M 892 140 H 1148 Q 1160 140 1160 152 V 181 H 880 V 152 Q 880 140 892 140 Z"/>
+    <text class="entity-title" x="898" y="168">tags</text>
+    <text class="field" x="898" y="205">PK  id INTEGER</text>
+    <text class="field" x="898" y="229">UQ  code VARCHAR(64)</text>
+    <text class="field" x="898" y="253">label VARCHAR(100)</text>
+  </g>
+
+  <!-- activities -->
+  <g>
+    <rect class="entity" x="900" y="345" width="390" height="350"/>
+    <path class="header-log" d="M 912 345 H 1278 Q 1290 345 1290 357 V 386 H 900 V 357 Q 900 345 912 345 Z"/>
+    <text class="entity-title" x="918" y="373">activities</text>
+    <text class="field" x="918" y="410">PK  id INTEGER</text>
+    <text class="field" x="918" y="428">FK  user_id UUID NULL</text>
+    <text class="field" x="918" y="446">FK  catalog_activity_id INTEGER NULL</text>
+    <text class="field" x="918" y="464">is_archived BOOLEAN</text>
+    <text class="field" x="918" y="482">activity_name VARCHAR(100)</text>
+    <text class="field" x="918" y="500">date TIMESTAMPTZ</text>
+    <text class="field" x="918" y="518">categories JSON</text>
+    <text class="field" x="918" y="536">location_type VARCHAR(20)</text>
+    <text class="field" x="918" y="554">company_type VARCHAR(20)</text>
+    <text class="field" x="918" y="572">mood_before INTEGER NULL</text>
+    <text class="field" x="918" y="590">mood_after INTEGER</text>
+    <text class="field" x="918" y="608">rating INTEGER</text>
+    <text class="field" x="918" y="626">emotions JSON</text>
+    <text class="field" x="918" y="644">likes VARCHAR(200) NULL</text>
+    <text class="field" x="918" y="662">dislikes VARCHAR(200) NULL</text>
+    <text class="field" x="918" y="680">notes VARCHAR(300) NULL</text>
+  </g>
+
+  <!-- activity_tags -->
+  <g>
+    <rect class="entity" x="900" y="770" width="320" height="125"/>
+    <path class="header-shared" d="M 912 770 H 1208 Q 1220 770 1220 782 V 811 H 900 V 782 Q 900 770 912 770 Z"/>
+    <text class="entity-title" x="918" y="798">activity_tags</text>
+    <text class="field" x="918" y="835">PK, FK  activity_id INTEGER</text>
+    <text class="field" x="918" y="859">PK, FK  tag_id INTEGER</text>
+    <text class="small" x="918" y="881">PK złożony: (activity_id, tag_id)</text>
+  </g>
+
+  <!-- catalog_activity_groups -->
+  <g>
+    <rect class="entity" x="1350" y="120" width="300" height="140"/>
+    <path class="header-catalog" d="M 1362 120 H 1638 Q 1650 120 1650 132 V 161 H 1350 V 132 Q 1350 120 1362 120 Z"/>
+    <text class="entity-title" x="1368" y="148">catalog_activity_groups</text>
+    <text class="field" x="1368" y="185">PK  id INTEGER</text>
+    <text class="field" x="1368" y="209">UQ  code VARCHAR(100)</text>
+    <text class="field" x="1368" y="233">name VARCHAR(100)</text>
+  </g>
+
+  <!-- catalog_activities -->
+  <g>
+    <rect class="entity" x="1350" y="320" width="390" height="220"/>
+    <path class="header-catalog" d="M 1362 320 H 1728 Q 1740 320 1740 332 V 361 H 1350 V 332 Q 1350 320 1362 320 Z"/>
+    <text class="entity-title" x="1368" y="348">catalog_activities</text>
+    <text class="field" x="1368" y="385">PK  id INTEGER</text>
+    <text class="field" x="1368" y="409">UQ  code VARCHAR(100)</text>
+    <text class="field" x="1368" y="433">FK  group_id INTEGER NULL</text>
+    <text class="field" x="1368" y="457">name VARCHAR(100)</text>
+    <text class="field" x="1368" y="481">description TEXT NULL</text>
+    <text class="field" x="1368" y="505">duration_minutes INTEGER NULL</text>
+    <text class="field" x="1368" y="529">is_active BOOLEAN</text>
+  </g>
+
+  <!-- catalog_activity_features -->
+  <g>
+    <rect class="entity" x="1350" y="600" width="360" height="135"/>
+    <path class="header-catalog" d="M 1362 600 H 1698 Q 1710 600 1710 612 V 641 H 1350 V 612 Q 1350 600 1362 600 Z"/>
+    <text class="entity-title" x="1368" y="628">catalog_activity_features</text>
+    <text class="field" x="1368" y="665">PK, FK  catalog_activity_id INTEGER</text>
+    <text class="field" x="1368" y="687">PK  kind VARCHAR(16)</text>
+    <text class="field" x="1368" y="709">PK  value VARCHAR(32)</text>
+    <text class="small" x="1368" y="730">PK złożony: (catalog_activity_id, kind, value)</text>
+  </g>
+
+  <!-- catalog_activity_tags -->
+  <g>
+    <rect class="entity" x="1350" y="815" width="360" height="120"/>
+    <path class="header-shared" d="M 1362 815 H 1698 Q 1710 815 1710 827 V 856 H 1350 V 827 Q 1350 815 1362 815 Z"/>
+    <text class="entity-title" x="1368" y="843">catalog_activity_tags</text>
+    <text class="field" x="1368" y="880">PK, FK  catalog_activity_id INTEGER</text>
+    <text class="field" x="1368" y="904">PK, FK  tag_id INTEGER</text>
+    <text class="small" x="1368" y="926">PK złożony: (catalog_activity_id, tag_id)</text>
+  </g>
+
+</svg>

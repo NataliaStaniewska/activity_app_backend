@@ -1,4 +1,7 @@
 import os
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+from secrets import token_urlsafe
 
 os.environ.setdefault("DATABASE_URL", "sqlite+pysqlite:///:memory:")
 
@@ -11,6 +14,7 @@ from sqlalchemy.pool import StaticPool
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import app
+from app.models.user import AuthSession, User
 from app.models.demo_import import DemoImportRun  # noqa: F401
 
 test_engine = create_engine(
@@ -54,6 +58,32 @@ def prepare_database():
 def db_session():
     with TestSessionLocal() as session:
         yield session
+
+
+@pytest.fixture
+def user_session(db_session):
+    def create(email):
+        token = token_urlsafe(32)
+        user = User(email=email, password_hash="unused-test-hash")
+        db_session.add(user)
+        db_session.flush()
+        db_session.add(AuthSession(
+            user_id=user.id,
+            token_digest=sha256(token.encode()).hexdigest(),
+            expires_at=datetime.now(timezone.utc) + timedelta(hours=1),
+        ))
+        db_session.commit()
+        return user, {"Authorization": f"Bearer {token}"}
+
+    return create
+
+
+@pytest.fixture
+def authenticated_user(client, user_session):
+    user, headers = user_session("authenticated@example.com")
+    client.headers.update(headers)
+    yield user
+    del client.headers["Authorization"]
 
 
 @pytest.fixture

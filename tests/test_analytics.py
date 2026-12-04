@@ -1,6 +1,8 @@
 from copy import deepcopy
 from datetime import datetime, timezone
 
+import pytest
+
 from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -16,6 +18,9 @@ from scripts.import_demo_data import (
 )
 
 
+pytestmark = pytest.mark.usefixtures("authenticated_user")
+
+
 def _create_activity(client, valid_activity, **overrides):
     payload = {**deepcopy(valid_activity), **overrides}
     response = client.post("/activities", json=payload)
@@ -23,9 +28,8 @@ def _create_activity(client, valid_activity, **overrides):
     return response.json()
 
 
-def test_statistics_and_profile_for_empty_database(client):
+def test_statistics_for_empty_database(client):
     statistics = client.get("/statistics")
-    profile = client.get("/recommendation-profile")
 
     assert statistics.status_code == 200
     assert statistics.json()["totalEntries"] == 0
@@ -36,17 +40,15 @@ def test_statistics_and_profile_for_empty_database(client):
         "observations": 0,
     }
 
-    assert profile.status_code == 200
-    assert profile.json()["existingActivities"] == []
-    assert profile.json()["frequentlyPerformed"] == []
-    assert profile.json()["userStatements"] == []
+
+def test_recommendation_profile_endpoint_is_removed(client):
+    assert client.get("/recommendation-profile").status_code == 404
 
 
 def test_single_activity_and_missing_mood_before(client, valid_activity):
     _create_activity(client, valid_activity, moodBefore=None)
 
     statistics = client.get("/statistics").json()
-    profile = client.get("/recommendation-profile").json()
 
     assert statistics["totalEntries"] == 1
     assert statistics["distinctActivities"] == 1
@@ -56,14 +58,13 @@ def test_single_activity_and_missing_mood_before(client, valid_activity):
         "observations": 1,
     }
     assert statistics["meanMoodChange"] == {"mean": None, "observations": 0}
-    assert profile["activityPreferences"]["highestRating"] == []
-    assert profile["userStatements"][0]["likes"] == "Świeże powietrze"
 
 
 def test_statistics_aggregate_repeated_activities_and_multi_select_categories(
-    client, valid_activity, db_session
+    client, valid_activity, db_session, authenticated_user
 ):
     legacy = ActivityEntry(
+        user_id=authenticated_user.id,
         activity_name="Spacer",
         date=datetime(2025, 3, 8, 13, 30, tzinfo=timezone.utc),
         categories=["Ruch", "physical_activity", "Relaks", "Kategoria historyczna"],
@@ -100,8 +101,6 @@ def test_statistics_aggregate_repeated_activities_and_multi_select_categories(
     )
 
     statistics = client.get("/statistics").json()
-    profile_response = client.get("/recommendation-profile")
-    profile = profile_response.json()
 
     assert statistics["totalEntries"] == 3
     assert statistics["distinctActivities"] == 1
@@ -137,19 +136,6 @@ def test_statistics_aggregate_repeated_activities_and_multi_select_categories(
         {"value": 5, "count": 1},
     ]
     assert statistics["meanMoodChange"] == {"mean": 1.5, "observations": 2}
-    assert profile_response.status_code == 200
-    assert profile["activityPreferences"]["highestRating"][0]["occurrences"] == 3
-    rankings = profile["categoryPreferences"]["highestRating"]
-    assert [(item["name"], item["occurrences"]) for item in rankings] == [
-        ("relaxation", 2),
-        ("physical_activity", 2),
-    ]
-    assert profile["contextPreferences"]["categories"]["highestRating"] == rankings
-    assert profile["userStatements"][-1] == {
-        "activityName": "Spacer",
-        "likes": "Lubię kontakt z naturą.",
-        "dislikes": "Nie lubię deszczu.",
-    }
 
 
 def test_demo_import_is_repeatable_without_duplicates():
@@ -169,6 +155,7 @@ def test_demo_import_is_repeatable_without_duplicates():
         with factory() as db:
             activities = db.scalars(select(ActivityEntry)).all()
             assert len(activities) == 40
+            assert all(entry.is_archived and entry.user_id is None for entry in activities)
             categories = {value for entry in activities for value in entry.categories}
             emotions = {value for entry in activities for value in entry.emotions}
             assert categories == set(CATEGORY_LABELS)
