@@ -50,7 +50,7 @@ alembic upgrade head
 alembic current
 ```
 
-Oczekiwana rewizja bieżącej aplikacji to `20261122_08 (head)`. Przed
+Oczekiwana rewizja bieżącej aplikacji to `20261122_09 (head)`. Przed
 aktualizacją istniejącej bazy wykonaj zweryfikowaną kopię i sprawdź na jej
 odtworzeniu przejście przez brakujące rewizje. Instrukcje poniżej opisują
 osobno migracje słownika i właścicieli wpisów.
@@ -198,7 +198,7 @@ python -m alembic current &&
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --no-proxy-headers
 ```
 
-Wynik `alembic current` powinien wskazywać `20261122_08 (head)`. Jeśli chcesz
+Wynik `alembic current` powinien wskazywać `20261122_09 (head)`. Jeśli chcesz
 sprawdzić również katalog i rekomendacje, zaimportuj katalog zgodnie z
 instrukcją dla nowej bazy, używając tego samego testowego `DATABASE_URL`.
 
@@ -391,6 +391,14 @@ python -m scripts.revise_catalog --database-url "$CATALOG_REVISION_DATABASE_URL"
 adresu ani poświadczeń w repozytorium. Rewizja nie wymaga migracji schematu.
 
 W Swagger UI wybierz „Authorize” i użyj tokenu z `POST /auth/login`.
+
+## Zapisane pomysły
+
+`GET /saved-activities` zwraca pomysły bieżącego konta. Aby zapisać własny
+pomysł, wyślij `POST /saved-activities` z polem `name`. Dla rekomendacji
+podaj także `catalogActivityId` i opcjonalnie `category`. Powtórzenie zapisu
+tej samej pozycji katalogowej zwraca istniejący pomysł. Usuń pomysł przez
+`DELETE /saved-activities/{id}`. Wszystkie trasy wymagają tokenu Bearer.
 
 ## Analiza historii
 

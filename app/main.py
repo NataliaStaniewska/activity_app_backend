@@ -6,6 +6,7 @@ from app.api.routes.analytics import router as analytics_router
 from app.api.routes.catalog import router as catalog_router
 from app.api.routes.interests import router as interests_router
 from app.api.routes.recommendations import router as recommendations_router
+from app.api.routes.saved_activities import router as saved_activities_router
 
 app = FastAPI(
     title="Activity App API",
@@ -19,6 +20,7 @@ app.include_router(catalog_router)
 app.include_router(analytics_router)
 app.include_router(interests_router)
 app.include_router(recommendations_router)
+app.include_router(saved_activities_router)
 
 
 @app.get("/")
