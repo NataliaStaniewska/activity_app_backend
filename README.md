@@ -237,7 +237,7 @@ terminal lub użyj `unset DATABASE_URL`, by wyjść z konfiguracji bazy testowej
   Weryfikacja adresu przez e-mail, reset hasła i współdzielony limiter
   wymagają osobnego etapu.
 - `POST /activities`, `GET /activities`, `GET /activities/{id}`,
-  `DELETE /activities/{id}`, `GET /statistics`
+  `PUT /activities/{id}`, `DELETE /activities/{id}`, `GET /statistics`
   i `POST /recommendations/generate` wymagają Bearer. Każde konto widzi
   wyłącznie własne wpisy. Cudzy, archiwalny lub brakujący wpis zwraca `404`.
 
@@ -290,6 +290,7 @@ pomijane we wszystkich trasach dostępnych dla użytkowników.
 - `POST /activities` — utworzenie aktywności (odpowiedź `201`).
 - `GET /activities` — lista od najnowszej aktywności.
 - `GET /activities/{id}` — szczegóły albo `404`.
+- `PUT /activities/{id}` — aktualizacja własnego wpisu (odpowiedź `200`) albo `404`.
 - `DELETE /activities/{id}` — usunięcie (odpowiedź `204`) albo `404`.
 - `GET /catalog/activities` — aktywne pozycje katalogu; obsługuje parametry
   `q` (wyszukiwanie po nazwie) i `category` (identyfikator kategorii lub jej
@@ -301,6 +302,12 @@ o grupie wariantów. `POST /activities` nadal przyjmuje dotychczasowe dane;
 opcjonalne `catalogActivityId` wiąże wpis z aktywną pozycją katalogu, a
 `tagIds` przypisuje tagi słownika do aktywności własnej. Wpis zachowuje
 podaną nazwę, oceny i kontekst wykonania.
+
+Aktualizacja wymaga tych samych pól obowiązkowych co utworzenie wpisu.
+Pominięcie pola opcjonalnego zachowuje jego wartość. Wyślij `null`, aby
+wyczyścić pole tekstowe, ocenę samopoczucia przed aktywnością lub powiązanie
+z katalogiem. Pusta lista `tagIds` usuwa tagi. Wpis może zachować
+powiązanie z wycofaną pozycją. Nowe powiązanie wymaga aktywnej pozycji.
 
 Daty wejściowe muszą zawierać strefę czasową i nie mogą wskazywać przyszłości;
 wartości są przechowywane jako daty ze strefą czasową.

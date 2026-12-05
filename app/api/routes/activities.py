@@ -11,6 +11,26 @@ from app.schemas.activity import ActivityCreate, ActivityRead
 router = APIRouter(prefix="/activities", tags=["activities"])
 
 
+def _active_catalog_activity(db: Session, catalog_id: int) -> CatalogActivity:
+    catalog = db.scalar(
+        select(CatalogActivity)
+        .where(CatalogActivity.id == catalog_id, CatalogActivity.is_active.is_(True))
+        .with_for_update(read=True)
+    )
+    if catalog is None:
+        raise HTTPException(422, "Catalog activity does not exist or is inactive.")
+    return catalog
+
+
+def _resolve_tags(db: Session, tag_ids: list[int]) -> list[Tag]:
+    if not tag_ids:
+        return []
+    tags = list(db.scalars(select(Tag).where(Tag.id.in_(tag_ids)).order_by(Tag.code, Tag.id)))
+    if len(tags) != len(tag_ids):
+        raise HTTPException(422, "One or more tag IDs do not exist.")
+    return tags
+
+
 @router.post(
     "",
     response_model=ActivityRead,
@@ -21,34 +41,10 @@ def create_activity(
     user: CurrentUser,
     db: Session = Depends(get_db),
 ) -> ActivityEntry:
-    values = activity_data.model_dump(exclude={"tag_ids"})
-    catalog_activity_id = values["catalog_activity_id"]
-    catalog_activity = None
-    if catalog_activity_id is not None:
-        catalog_activity = db.scalar(
-            select(CatalogActivity)
-            .where(
-                CatalogActivity.id == catalog_activity_id,
-                CatalogActivity.is_active.is_(True),
-            )
-            .with_for_update()
-        )
-        if catalog_activity is None:
-            raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail="Catalog activity does not exist or is inactive.",
-            )
-
-    tag_ids = activity_data.tag_ids
-    tags = (
-        list(db.scalars(select(Tag).where(Tag.id.in_(tag_ids)).order_by(Tag.code, Tag.id)))
-        if tag_ids else []
-    )
-    if len(tags) != len(tag_ids):
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="One or more tag IDs do not exist.",
-        )
+    values = activity_data.model_dump(exclude={"tag_ids", "catalog_activity_id"})
+    catalog_id = activity_data.catalog_activity_id
+    catalog_activity = _active_catalog_activity(db, catalog_id) if catalog_id is not None else None
+    tags = _resolve_tags(db, activity_data.tag_ids)
 
     activity = ActivityEntry(
         user_id=user.id,
@@ -88,6 +84,37 @@ def get_activity(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Activity not found",
         )
+    return activity
+
+
+@router.put("/{activity_id}", response_model=ActivityRead)
+def update_activity(
+    activity_data: ActivityCreate,
+    user: CurrentUser,
+    activity_id: int = Path(gt=0),
+    db: Session = Depends(get_db),
+) -> ActivityEntry:
+    activity = db.scalar(
+        select(ActivityEntry).where(
+            ActivityEntry.id == activity_id,
+            ActivityEntry.user_id == user.id,
+            ActivityEntry.is_archived.is_(False),
+        ).with_for_update()
+    )
+    if activity is None:
+        raise HTTPException(404, "Activity not found")
+
+    values = activity_data.model_dump(exclude_unset=True, exclude={"tag_ids"})
+    catalog_id = values.get("catalog_activity_id")
+    if catalog_id is not None and catalog_id != activity.catalog_activity_id:
+        _active_catalog_activity(db, catalog_id)
+
+    if "tag_ids" in activity_data.model_fields_set:
+        activity.tags = _resolve_tags(db, activity_data.tag_ids)
+    for field, value in values.items():
+        setattr(activity, field, value)
+    db.commit()
+    db.refresh(activity)
     return activity
 
 
