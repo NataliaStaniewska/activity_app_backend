@@ -10,18 +10,51 @@ class AverageMetric(APIModel):
     observations: int
 
 
-class ActivityStatistic(APIModel):
+class MoodComparison(APIModel):
+    observations: int
+    mean_before: float | None = Field(alias="meanBefore")
+    mean_after: float | None = Field(alias="meanAfter")
+    mean_change: float | None = Field(alias="meanChange")
+    median_change: float | None = Field(alias="medianChange")
+    improved: int
+    unchanged: int
+    worsened: int
+
+
+class GroupStatistic(APIModel):
+    count: int
+    mean_mood_after: AverageMetric = Field(alias="meanMoodAfter")
+    mean_rating: AverageMetric = Field(alias="meanRating")
+    mood_comparison: MoodComparison = Field(alias="moodComparison")
+
+
+class ActivityStatistic(GroupStatistic):
     activity_name: str = Field(alias="activityName")
-    count: int
-    mean_mood_after: AverageMetric = Field(alias="meanMoodAfter")
-    mean_rating: AverageMetric = Field(alias="meanRating")
+    activity_key: str = Field(alias="activityKey")
 
 
-class NamedStatistic(APIModel):
+class NamedStatistic(GroupStatistic):
     name: str
-    count: int
-    mean_mood_after: AverageMetric = Field(alias="meanMoodAfter")
-    mean_rating: AverageMetric = Field(alias="meanRating")
+
+
+class PatternFigure(APIModel):
+    label: str
+    value: str
+    note: str | None = None
+
+
+class Pattern(APIModel):
+    metric: str
+    title: str
+    description: str
+    evidence: str
+    details: str
+    figures: list[PatternFigure]
+    preliminary: bool = False
+    diversity: str = ""
+    group_dimension: str | None = Field(default=None, alias="groupDimension")
+    group_key: str | None = Field(default=None, alias="groupKey")
+    activity_key: str | None = Field(default=None, alias="activityKey")
 
 
 class DistributionItem(APIModel):
@@ -47,3 +80,5 @@ class StatisticsResponse(APIModel):
     company_types: list[NamedStatistic] = Field(alias="companyTypes")
     diversity: DiversityStatistic
     mean_mood_change: AverageMetric = Field(alias="meanMoodChange")
+    patterns: list[Pattern]
+    minimum_observations: int = Field(alias="minimumObservations")
