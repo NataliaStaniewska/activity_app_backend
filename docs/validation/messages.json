@@ -1,0 +1,5371 @@
+{
+  "K01": [],
+  "K02": [],
+  "K03": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 2 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "6 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "2 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K04": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -2 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "6 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-2 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K05": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "6 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K06": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "6 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K07": [],
+  "K08": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "2 z 2 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "2 z 2 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K09": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "4 z 4 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "4 z 4 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K10": [],
+  "K11": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 5 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "5 z 5 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K12": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz uczenie się",
+      "description": "Porównaliśmy średnie oceny przyjemności dla kategorii „Nauka” i pozostałych wpisów.",
+      "evidence": "Nauka · 5/5 (6 wpisów)  |  Pozostałe wpisy · 2/5 (6 wpisów)",
+      "details": "Średnie różniły się o 3 pkt.",
+      "figures": [
+        {
+          "label": "Nauka",
+          "value": "5/5",
+          "note": "6 wpisów"
+        },
+        {
+          "label": "Pozostałe wpisy",
+          "value": "2/5",
+          "note": "6 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "category",
+      "groupKey": "learning",
+      "activityKey": null
+    }
+  ],
+  "K13": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 5/5 (6 wpisów)  |  Wewnątrz · 2/5 (6 wpisów)",
+      "details": "Średnie różniły się o 3 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "5/5",
+          "note": "6 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "2/5",
+          "note": "6 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    },
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po wspólnych zajęciach oceniasz wyżej niż po zajęciach w pojedynkę",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla grup „Z innymi” i „Samodzielnie”.",
+      "evidence": "Z innymi · 4/5 (6 wpisów)  |  Samodzielnie · 2/5 (6 wpisów)",
+      "details": "Średnie różniły się o 2 pkt.",
+      "figures": [
+        {
+          "label": "Z innymi",
+          "value": "4/5",
+          "note": "6 wpisów"
+        },
+        {
+          "label": "Samodzielnie",
+          "value": "2/5",
+          "note": "6 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "company",
+      "groupKey": "withOthers",
+      "activityKey": null
+    }
+  ],
+  "K14": [],
+  "K15": [],
+  "K16": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "4 z 4 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "4 z 4 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K17": [],
+  "K18": [],
+  "K19": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,7 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "7 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,7 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K20": [],
+  "K21": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,5 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "7 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,5 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K22": [],
+  "K23": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,5 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "7 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,5 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K24": [],
+  "K25": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,4 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "8 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,4 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K26": [],
+  "K27": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,5/5 (10 wpisów)  |  Wewnątrz · 3/5 (10 wpisów)",
+      "details": "Średnie różniły się o 0,5 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,5/5",
+          "note": "10 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "10 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "K28": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,6/5 (10 wpisów)  |  Wewnątrz · 3/5 (10 wpisów)",
+      "details": "Średnie różniły się o 0,6 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,6/5",
+          "note": "10 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "10 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "K29": [],
+  "K30": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,6/5 (5 wpisów)  |  Wewnątrz · 3/5 (5 wpisów)",
+      "details": "Średnie różniły się o 0,6 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,6/5",
+          "note": "5 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "5 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "K31": [
+    {
+      "metric": "rating",
+      "title": "Na razie wygląda na to, że lubisz aktywność fizyczną",
+      "description": "Wszystkie oceny przyjemności w grupie „Ruch” były wysokie.",
+      "evidence": "4/5 · 3 wpisy",
+      "details": "Każda ocena wyniosła co najmniej 4 z 5.",
+      "figures": [
+        {
+          "label": "Średnia przyjemność",
+          "value": "4/5",
+          "note": "3 wpisy"
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Te oceny dotyczą 2 różnych aktywności.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K32": [],
+  "K33": [],
+  "K34": [],
+  "K35": [],
+  "K36": [
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po zajęciach na świeżym powietrzu oceniasz wyżej niż po zajęciach w pomieszczeniach",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 4/5 (5 wpisów)  |  Wewnątrz · 2/5 (5 wpisów)",
+      "details": "Średnie różniły się o 2 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "4/5",
+          "note": "5 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "2/5",
+          "note": "5 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "K37": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 5/5 (6 wpisów)  |  Wewnątrz · 2/5 (6 wpisów)",
+      "details": "Średnie różniły się o 3 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "5/5",
+          "note": "6 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "2/5",
+          "note": "6 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "K38": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 5/5 (6 wpisów)  |  Wewnątrz · 2/5 (6 wpisów)",
+      "details": "Średnie różniły się o 3 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "5/5",
+          "note": "6 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "2/5",
+          "note": "6 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    },
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po zajęciach w pomieszczeniach oceniasz wyżej niż po zajęciach na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla grup „Wewnątrz” i „Na zewnątrz”.",
+      "evidence": "Wewnątrz · 5/5 (6 wpisów)  |  Na zewnątrz · 2/5 (6 wpisów)",
+      "details": "Średnie różniły się o 3 pkt.",
+      "figures": [
+        {
+          "label": "Wewnątrz",
+          "value": "5/5",
+          "note": "6 wpisów"
+        },
+        {
+          "label": "Na zewnątrz",
+          "value": "2/5",
+          "note": "6 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "indoor",
+      "activityKey": null
+    }
+  ],
+  "K39": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "10 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K40": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "10 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    },
+    {
+      "metric": "moodChange",
+      "title": "Po chwilach relaksu często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Relaks”.",
+      "evidence": "7 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "7 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "relaxation",
+      "activityKey": null
+    }
+  ],
+  "K41": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "3 z 3 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "3 z 3 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K42": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "6 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    },
+    {
+      "metric": "rating",
+      "title": "Na razie wygląda na to, że lubisz aktywności oznaczone jako „Inne”",
+      "description": "Wszystkie oceny przyjemności w grupie „Inne” były wysokie.",
+      "evidence": "5/5 · 3 wpisy",
+      "details": "Każda ocena wyniosła co najmniej 4 z 5.",
+      "figures": [
+        {
+          "label": "Średnia przyjemność",
+          "value": "5/5",
+          "note": "3 wpisy"
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Te oceny dotyczą 2 różnych aktywności.",
+      "groupDimension": "category",
+      "groupKey": "other",
+      "activityKey": null
+    }
+  ],
+  "K43": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz twórcze zajęcia",
+      "description": "Porównaliśmy średnie oceny przyjemności dla kategorii „Kreatywność” i pozostałych wpisów.",
+      "evidence": "Kreatywność · 5/5 (5 wpisów)  |  Pozostałe wpisy · 3/5 (30 wpisów)",
+      "details": "Średnie różniły się o 2 pkt.",
+      "figures": [
+        {
+          "label": "Kreatywność",
+          "value": "5/5",
+          "note": "5 wpisów"
+        },
+        {
+          "label": "Pozostałe wpisy",
+          "value": "3/5",
+          "note": "30 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "category",
+      "groupKey": "creativity",
+      "activityKey": null
+    },
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz uczenie się",
+      "description": "Porównaliśmy średnie oceny przyjemności dla kategorii „Nauka” i pozostałych wpisów.",
+      "evidence": "Nauka · 5/5 (5 wpisów)  |  Pozostałe wpisy · 3/5 (30 wpisów)",
+      "details": "Średnie różniły się o 2 pkt.",
+      "figures": [
+        {
+          "label": "Nauka",
+          "value": "5/5",
+          "note": "5 wpisów"
+        },
+        {
+          "label": "Pozostałe wpisy",
+          "value": "3/5",
+          "note": "30 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "category",
+      "groupKey": "learning",
+      "activityKey": null
+    },
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz aktywność fizyczną",
+      "description": "Porównaliśmy średnie oceny przyjemności dla kategorii „Ruch” i pozostałych wpisów.",
+      "evidence": "Ruch · 5/5 (5 wpisów)  |  Pozostałe wpisy · 3/5 (30 wpisów)",
+      "details": "Średnie różniły się o 2 pkt.",
+      "figures": [
+        {
+          "label": "Ruch",
+          "value": "5/5",
+          "note": "5 wpisów"
+        },
+        {
+          "label": "Pozostałe wpisy",
+          "value": "3/5",
+          "note": "30 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K44": [
+    {
+      "metric": "moodChange",
+      "title": "Po zajęciach związanych z nauką często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Nauka”.",
+      "evidence": "8 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,8 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "8 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,8 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "learning",
+      "activityKey": null
+    },
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach oznaczonych jako „Inne” często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Inne”.",
+      "evidence": "9 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "9 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "other",
+      "activityKey": null
+    }
+  ],
+  "K45": [],
+  "K46": [],
+  "K47": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych Twoje samopoczucie się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "2 z 2 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "2 z 2 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K48": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "3 z 3 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "3 z 3 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "K49": [],
+  "K50": [],
+  "K51": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 5/5 (8 wpisów)  |  Wewnątrz · 2/5 (8 wpisów)",
+      "details": "Średnie różniły się o 3 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "5/5",
+          "note": "8 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "2/5",
+          "note": "8 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    },
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po wspólnych zajęciach oceniasz wyżej niż po zajęciach w pojedynkę",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla grup „Z innymi” i „Samodzielnie”.",
+      "evidence": "Z innymi · 4/5 (8 wpisów)  |  Samodzielnie · 2/5 (8 wpisów)",
+      "details": "Średnie różniły się o 2 pkt.",
+      "figures": [
+        {
+          "label": "Z innymi",
+          "value": "4/5",
+          "note": "8 wpisów"
+        },
+        {
+          "label": "Samodzielnie",
+          "value": "2/5",
+          "note": "8 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "company",
+      "groupKey": "withOthers",
+      "activityKey": null
+    }
+  ],
+  "K52": [],
+  "K53": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "12 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    },
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 5/5 (6 wpisów)  |  Wewnątrz · 2/5 (6 wpisów)",
+      "details": "Średnie różniły się o 3 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "5/5",
+          "note": "6 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "2/5",
+          "note": "6 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    },
+    {
+      "metric": "moodChange",
+      "title": "Po zajęciach w pomieszczeniach Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Wewnątrz”.",
+      "evidence": "6 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "6 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "location",
+      "groupKey": "indoor",
+      "activityKey": null
+    }
+  ],
+  "K54": [],
+  "K55": [],
+  "K56": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "6 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "H001": [],
+  "H002": [],
+  "H003": [],
+  "H004": [],
+  "H005": [],
+  "H006": [],
+  "H007": [],
+  "H008": [],
+  "H009": [],
+  "H010": [],
+  "H011": [],
+  "H012": [],
+  "H013": [],
+  "H014": [],
+  "H015": [],
+  "H016": [],
+  "H017": [],
+  "H018": [],
+  "H019": [],
+  "H020": [],
+  "H021": [],
+  "H022": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz chwile relaksu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla kategorii „Relaks” i pozostałych wpisów.",
+      "evidence": "Relaks · 4,5/5 (24 wpisy)  |  Pozostałe wpisy · 2,65/5 (34 wpisy)",
+      "details": "Średnie różniły się o 1,85 pkt.",
+      "figures": [
+        {
+          "label": "Relaks",
+          "value": "4,5/5",
+          "note": "24 wpisy"
+        },
+        {
+          "label": "Pozostałe wpisy",
+          "value": "2,65/5",
+          "note": "34 wpisy"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 3 z 3 po niższej.",
+      "groupDimension": "category",
+      "groupKey": "relaxation",
+      "activityKey": null
+    },
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po wspólnych zajęciach oceniasz wyżej niż po zajęciach w pojedynkę",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla grup „Z innymi” i „Samodzielnie”.",
+      "evidence": "Z innymi · 4/5 (24 wpisy)  |  Samodzielnie · 2,91/5 (34 wpisy)",
+      "details": "Średnie różniły się o 1,09 pkt.",
+      "figures": [
+        {
+          "label": "Z innymi",
+          "value": "4/5",
+          "note": "24 wpisy"
+        },
+        {
+          "label": "Samodzielnie",
+          "value": "2,91/5",
+          "note": "34 wpisy"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 3 po niższej.",
+      "groupDimension": "company",
+      "groupKey": "withOthers",
+      "activityKey": null
+    },
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po chwilach relaksu oceniasz wyżej niż w pozostałych wpisach",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla kategorii „Relaks” i pozostałych wpisów.",
+      "evidence": "Relaks · 4,5/5 (24 wpisy)  |  Pozostałe wpisy · 2,56/5 (34 wpisy)",
+      "details": "Średnie różniły się o 1,94 pkt.",
+      "figures": [
+        {
+          "label": "Relaks",
+          "value": "4,5/5",
+          "note": "24 wpisy"
+        },
+        {
+          "label": "Pozostałe wpisy",
+          "value": "2,56/5",
+          "note": "34 wpisy"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 3 z 3 po niższej.",
+      "groupDimension": "category",
+      "groupKey": "relaxation",
+      "activityKey": null
+    }
+  ],
+  "H023": [],
+  "H024": [],
+  "H025": [],
+  "G001": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych Twoje samopoczucie się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "2 z 2 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "2 z 2 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G002": [],
+  "G003": [],
+  "G004": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "2 z 2 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "2 z 2 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G005": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "2 z 2 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "2 z 2 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G006": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych Twoje samopoczucie się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "3 z 3 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "3 z 3 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 3 z 3 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G007": [],
+  "G008": [],
+  "G009": [],
+  "G010": [],
+  "G011": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "3 z 3 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "3 z 3 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 3 z 3 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G012": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "3 z 3 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "3 z 3 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 3 z 3 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G013": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych Twoje samopoczucie się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "4 z 4 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "4 z 4 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 4 z 4 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G014": [],
+  "G015": [],
+  "G016": [],
+  "G017": [],
+  "G018": [],
+  "G019": [],
+  "G020": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "4 z 4 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "4 z 4 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 4 z 4 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G021": [
+    {
+      "metric": "moodChange",
+      "title": "Pierwsze pomiary sugerują, że po aktywnościach ruchowych czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "4 z 4 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "4 z 4 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Taki sam kierunek widać w 4 z 4 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G022": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 5 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "5 z 5 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 5 z 5 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G023": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "4 z 5 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,2 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "4 z 5 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,2 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 4 z 5 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G024": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "4 z 5 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,2 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "4 z 5 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,2 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 4 z 5 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G025": [],
+  "G026": [],
+  "G027": [],
+  "G028": [],
+  "G029": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "4 z 5 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,8 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "4 z 5 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,8 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 4 z 5 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G030": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "4 z 5 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,8 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "4 z 5 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,8 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 4 z 5 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G031": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 5 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "5 z 5 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 5 z 5 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G032": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 5 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "5 z 5 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 5 z 5 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G033": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "6 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 6 z 6 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G034": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,17 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "5 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,17 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 5 z 6 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G035": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,17 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "5 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,17 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 5 z 6 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G036": [],
+  "G037": [],
+  "G038": [],
+  "G039": [],
+  "G040": [],
+  "G041": [],
+  "G042": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,83 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "5 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,83 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 5 z 6 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G043": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,83 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "5 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,83 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 5 z 6 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G044": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "6 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 6 z 6 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G045": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "6 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 6 z 6 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G046": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "7 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 7 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G047": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,14 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "6 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,14 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 6 z 7 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G048": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,14 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "6 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,14 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 6 z 7 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G049": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,29 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "5 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,29 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 5 z 7 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G050": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,29 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "5 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,29 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 5 z 7 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G051": [],
+  "G052": [],
+  "G053": [],
+  "G054": [],
+  "G055": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,71 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "5 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,71 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 5 z 7 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G056": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "5 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,71 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "5 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,71 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 5 z 7 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G057": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,86 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "6 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,86 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 6 z 7 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G058": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,86 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "6 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,86 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 6 z 7 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G059": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "7 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 7 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G060": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "7 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 7 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G061": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 8 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "8 z 8 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 8 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G062": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 8 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,12 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "7 z 8 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,12 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 8 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G063": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 8 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,12 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "7 z 8 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,12 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 8 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G064": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 8 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,25 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "6 z 8 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,25 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 6 z 8 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G065": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 8 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,25 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "6 z 8 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,25 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 6 z 8 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G066": [],
+  "G067": [],
+  "G068": [],
+  "G069": [],
+  "G070": [],
+  "G071": [],
+  "G072": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 8 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,75 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "6 z 8 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,75 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 6 z 8 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G073": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "6 z 8 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,75 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "6 z 8 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,75 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 6 z 8 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G074": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 8 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,88 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "7 z 8 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,88 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 8 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G075": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 8 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,88 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "7 z 8 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,88 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 8 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G076": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 8 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "8 z 8 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 8 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G077": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 8 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "8 z 8 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 8 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G078": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "9 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 9 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G079": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,11 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "8 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,11 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 9 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G080": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,11 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "8 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,11 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 9 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G081": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,22 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "7 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,22 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 9 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G082": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,22 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "7 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,22 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 9 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G083": [],
+  "G084": [],
+  "G085": [],
+  "G086": [],
+  "G087": [],
+  "G088": [],
+  "G089": [],
+  "G090": [],
+  "G091": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,78 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "7 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,78 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 9 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G092": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,78 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "7 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,78 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 9 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G093": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,89 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "8 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,89 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 9 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G094": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,89 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "8 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,89 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 9 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G095": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "9 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 9 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G096": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 9 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "9 z 9 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 9 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G097": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "10 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G098": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,1 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "9 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G099": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,1 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "9 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G100": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,2 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "8 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,2 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G101": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,2 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "8 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,2 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G102": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,3 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "7 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,3 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G103": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,3 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "7 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,3 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G104": [],
+  "G105": [],
+  "G106": [],
+  "G107": [],
+  "G108": [],
+  "G109": [],
+  "G110": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,7 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "7 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,7 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G111": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "7 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,7 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "7 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,7 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 7 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G112": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,8 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "8 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,8 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G113": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,8 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "8 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,8 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G114": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,9 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "9 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,9 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G115": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,9 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "9 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,9 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G116": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "10 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G117": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "10 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 10 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G118": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "11 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G119": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,09 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "10 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,09 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G120": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,09 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "10 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,09 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G121": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,18 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "9 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,18 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G122": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,18 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "9 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,18 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G123": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,27 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "8 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,27 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G124": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,27 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "8 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,27 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G125": [],
+  "G126": [],
+  "G127": [],
+  "G128": [],
+  "G129": [],
+  "G130": [],
+  "G131": [],
+  "G132": [],
+  "G133": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,73 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "8 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,73 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G134": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "8 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,73 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "8 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,73 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 8 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G135": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,82 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "9 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,82 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G136": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,82 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "9 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,82 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G137": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,91 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "10 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,91 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G138": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,91 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "10 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,91 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G139": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "11 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G140": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 11 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "11 z 11 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 11 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G141": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "12 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 12 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G142": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,08 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "11 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,08 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G143": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,08 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "11 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,08 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G144": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,17 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "10 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,17 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G145": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,17 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "10 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,17 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G146": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,25 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "9 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,25 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G147": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,25 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "9 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,25 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G148": [],
+  "G149": [],
+  "G150": [],
+  "G151": [],
+  "G152": [],
+  "G153": [],
+  "G154": [],
+  "G155": [],
+  "G156": [],
+  "G157": [],
+  "G158": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,75 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "9 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,75 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G159": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "9 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,75 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "9 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,75 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 9 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G160": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,83 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "10 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,83 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G161": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,83 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "10 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,83 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G162": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,92 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "11 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,92 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G163": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,92 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "11 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,92 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G164": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "12 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 12 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G165": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 12 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "12 z 12 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 12 z 12 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G166": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "13 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "13 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 13 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G167": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,08 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "12 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,08 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 12 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G168": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,08 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "12 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,08 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 12 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G169": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,15 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "11 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,15 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G170": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,15 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "11 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,15 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G171": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,23 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "10 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,23 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G172": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,23 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "10 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,23 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G173": [],
+  "G174": [],
+  "G175": [],
+  "G176": [],
+  "G177": [],
+  "G178": [],
+  "G179": [],
+  "G180": [],
+  "G181": [],
+  "G182": [],
+  "G183": [],
+  "G184": [],
+  "G185": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,77 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "10 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,77 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G186": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,77 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "10 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,77 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G187": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,85 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "11 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,85 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G188": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,85 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "11 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,85 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G189": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,92 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "12 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,92 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 12 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G190": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,92 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "12 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,92 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 12 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G191": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "13 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "13 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 13 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G192": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "13 z 13 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "13 z 13 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 13 z 13 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G193": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "14 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "14 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 14 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G194": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "13 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,07 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "13 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,07 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 13 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G195": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "13 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,07 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "13 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,07 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 13 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G196": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,14 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "12 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,14 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 12 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G197": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,14 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "12 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,14 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 12 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G198": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,21 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "11 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,21 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G199": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,21 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "11 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,21 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G200": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,29 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "10 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,29 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G201": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych Twoje samopoczucie zwykle się nie zmienia",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,29 pkt.",
+      "figures": [
+        {
+          "label": "Samopoczucie bez zmian",
+          "value": "10 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,29 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G202": [],
+  "G203": [],
+  "G204": [],
+  "G205": [],
+  "G206": [],
+  "G207": [],
+  "G208": [],
+  "G209": [],
+  "G210": [],
+  "G211": [],
+  "G212": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,71 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "10 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,71 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G213": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,71 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "10 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,71 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 10 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G214": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,79 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "11 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,79 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G215": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "11 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,79 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "11 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,79 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 11 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G216": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,86 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "12 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,86 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 12 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G217": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "12 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,86 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "12 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,86 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 12 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G218": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "13 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 0,93 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "13 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "0,93 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 13 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G219": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "13 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -0,93 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "13 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-0,93 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 13 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G220": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "14 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "14 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 14 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G221": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się gorzej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "14 z 14 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła -1 pkt.",
+      "figures": [
+        {
+          "label": "Pogorszenie samopoczucia",
+          "value": "14 z 14 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "-1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 14 z 14 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G222": [],
+  "G223": [],
+  "G224": [],
+  "G225": [],
+  "G226": [],
+  "G227": [],
+  "G228": [],
+  "G229": [],
+  "G230": [
+    {
+      "metric": "rating",
+      "title": "Na razie wygląda na to, że lubisz zajęcia na świeżym powietrzu",
+      "description": "Wszystkie oceny przyjemności w grupie „Na zewnątrz” były wysokie.",
+      "evidence": "4/5 · 4 wpisy",
+      "details": "Każda ocena wyniosła co najmniej 4 z 5.",
+      "figures": [
+        {
+          "label": "Średnia przyjemność",
+          "value": "4/5",
+          "note": "4 wpisy"
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Te oceny dotyczą 2 różnych aktywności.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G231": [],
+  "G232": [],
+  "G233": [],
+  "G234": [],
+  "G235": [],
+  "G236": [],
+  "G237": [],
+  "G238": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,6/5 (5 wpisów)  |  Wewnątrz · 3/5 (5 wpisów)",
+      "details": "Średnie różniły się o 0,6 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,6/5",
+          "note": "5 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "5 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G239": [
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po zajęciach na świeżym powietrzu oceniasz wyżej niż po zajęciach w pomieszczeniach",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,6/5 (5 wpisów)  |  Wewnątrz · 3/5 (5 wpisów)",
+      "details": "Średnie różniły się o 0,6 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,6/5",
+          "note": "5 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "5 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G240": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,8/5 (5 wpisów)  |  Wewnątrz · 3/5 (5 wpisów)",
+      "details": "Średnie różniły się o 0,8 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,8/5",
+          "note": "5 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "5 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G241": [
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po zajęciach na świeżym powietrzu oceniasz wyżej niż po zajęciach w pomieszczeniach",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,8/5 (5 wpisów)  |  Wewnątrz · 3/5 (5 wpisów)",
+      "details": "Średnie różniły się o 0,8 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,8/5",
+          "note": "5 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "5 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G242": [],
+  "G243": [],
+  "G244": [],
+  "G245": [],
+  "G246": [],
+  "G247": [],
+  "G248": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,5/5 (6 wpisów)  |  Wewnątrz · 3/5 (6 wpisów)",
+      "details": "Średnie różniły się o 0,5 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,5/5",
+          "note": "6 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "6 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G249": [
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po zajęciach na świeżym powietrzu oceniasz wyżej niż po zajęciach w pomieszczeniach",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,5/5 (6 wpisów)  |  Wewnątrz · 3/5 (6 wpisów)",
+      "details": "Średnie różniły się o 0,5 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,5/5",
+          "note": "6 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "6 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G250": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,67/5 (6 wpisów)  |  Wewnątrz · 3/5 (6 wpisów)",
+      "details": "Średnie różniły się o 0,67 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,67/5",
+          "note": "6 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "6 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G251": [
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po zajęciach na świeżym powietrzu oceniasz wyżej niż po zajęciach w pomieszczeniach",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,67/5 (6 wpisów)  |  Wewnątrz · 3/5 (6 wpisów)",
+      "details": "Średnie różniły się o 0,67 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,67/5",
+          "note": "6 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "6 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G252": [],
+  "G253": [],
+  "G254": [],
+  "G255": [],
+  "G256": [],
+  "G257": [],
+  "G258": [],
+  "G259": [],
+  "G260": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,57/5 (7 wpisów)  |  Wewnątrz · 3/5 (7 wpisów)",
+      "details": "Średnie różniły się o 0,57 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,57/5",
+          "note": "7 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "7 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G261": [
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po zajęciach na świeżym powietrzu oceniasz wyżej niż po zajęciach w pomieszczeniach",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,57/5 (7 wpisów)  |  Wewnątrz · 3/5 (7 wpisów)",
+      "details": "Średnie różniły się o 0,57 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,57/5",
+          "note": "7 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "7 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G262": [],
+  "G263": [],
+  "G264": [],
+  "G265": [],
+  "G266": [],
+  "G267": [],
+  "G268": [],
+  "G269": [],
+  "G270": [
+    {
+      "metric": "rating",
+      "title": "Wyżej oceniasz zajęcia na świeżym powietrzu",
+      "description": "Porównaliśmy średnie oceny przyjemności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,5/5 (8 wpisów)  |  Wewnątrz · 3/5 (8 wpisów)",
+      "details": "Średnie różniły się o 0,5 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,5/5",
+          "note": "8 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "8 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G271": [
+    {
+      "metric": "moodAfter",
+      "title": "Samopoczucie po zajęciach na świeżym powietrzu oceniasz wyżej niż po zajęciach w pomieszczeniach",
+      "description": "Porównaliśmy średnie oceny samopoczucia po aktywności dla grup „Na zewnątrz” i „Wewnątrz”.",
+      "evidence": "Na zewnątrz · 3,5/5 (8 wpisów)  |  Wewnątrz · 3/5 (8 wpisów)",
+      "details": "Średnie różniły się o 0,5 pkt.",
+      "figures": [
+        {
+          "label": "Na zewnątrz",
+          "value": "3,5/5",
+          "note": "8 wpisów"
+        },
+        {
+          "label": "Wewnątrz",
+          "value": "3/5",
+          "note": "8 wpisów"
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Różnicę wspiera kierunek ocen w 2 z 2 aktywności po wyższej stronie i 2 z 2 po niższej.",
+      "groupDimension": "location",
+      "groupKey": "outdoor",
+      "activityKey": null
+    }
+  ],
+  "G272": [],
+  "G273": [],
+  "G274": [],
+  "G275": [],
+  "G276": [],
+  "G277": [],
+  "G278": [],
+  "G279": [],
+  "G280": [],
+  "G281": [],
+  "G282": [],
+  "G283": [],
+  "G284": [],
+  "G285": [],
+  "G286": [],
+  "G287": [],
+  "G288": [],
+  "G289": [],
+  "G290": [],
+  "G291": [],
+  "G292": [],
+  "G293": [
+    {
+      "metric": "rating",
+      "title": "Na razie wygląda na to, że lubisz aktywność fizyczną",
+      "description": "Wszystkie oceny przyjemności w grupie „Ruch” były wysokie.",
+      "evidence": "4/5 · 3 wpisy",
+      "details": "Każda ocena wyniosła co najmniej 4 z 5.",
+      "figures": [
+        {
+          "label": "Średnia przyjemność",
+          "value": "4/5",
+          "note": "3 wpisy"
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Te oceny dotyczą 2 różnych aktywności.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G294": [
+    {
+      "metric": "rating",
+      "title": "Na razie wygląda na to, że lubisz aktywność fizyczną",
+      "description": "Wszystkie oceny przyjemności w grupie „Ruch” były wysokie.",
+      "evidence": "4/5 · 4 wpisy",
+      "details": "Każda ocena wyniosła co najmniej 4 z 5.",
+      "figures": [
+        {
+          "label": "Średnia przyjemność",
+          "value": "4/5",
+          "note": "4 wpisy"
+        }
+      ],
+      "preliminary": true,
+      "diversity": "Te oceny dotyczą 2 różnych aktywności.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G295": [],
+  "G296": [],
+  "G297": [],
+  "G298": [],
+  "G299": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "10 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    },
+    {
+      "metric": "moodChange",
+      "title": "Po chwilach relaksu często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Relaks”.",
+      "evidence": "6 z 6 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "6 z 6 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "relaxation",
+      "activityKey": null
+    }
+  ],
+  "G300": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "10 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    },
+    {
+      "metric": "moodChange",
+      "title": "Po chwilach relaksu często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Relaks”.",
+      "evidence": "7 z 7 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "7 z 7 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "relaxation",
+      "activityKey": null
+    }
+  ],
+  "G301": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "10 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ],
+  "G302": [
+    {
+      "metric": "moodChange",
+      "title": "Po aktywnościach ruchowych często czujesz się lepiej niż wcześniej",
+      "description": "Porównaliśmy samopoczucie przed i po dla grupy „Ruch”.",
+      "evidence": "10 z 10 pełnych pomiarów",
+      "details": "Średnia zmiana wyniosła 1 pkt.",
+      "figures": [
+        {
+          "label": "Poprawa samopoczucia",
+          "value": "10 z 10 pełnych pomiarów",
+          "note": null
+        },
+        {
+          "label": "Średnia zmiana",
+          "value": "1 pkt",
+          "note": null
+        }
+      ],
+      "preliminary": false,
+      "diversity": "Taki sam kierunek widać w 2 z 2 różnych aktywności z pełnymi pomiarami.",
+      "groupDimension": "category",
+      "groupKey": "physical_activity",
+      "activityKey": null
+    }
+  ]
+}

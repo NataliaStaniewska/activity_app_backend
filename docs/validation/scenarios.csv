@@ -1,0 +1,57 @@
+case,profile,expected,observed,status
+K01,Pusta historia,,,PASS
+K02,Tylko pomiary po,,,PASS
+K03,Poprawa 2 → 4,Z+ physical_activity,Z+ physical_activity,PASS
+K04,Pogorszenie 4 → 2,Z- physical_activity,Z- physical_activity,PASS
+K05,Wszystkie oceny bez zmiany,Z= physical_activity,Z= physical_activity,PASS
+K06,"Przyjemność 5, nastrój stały",Z= physical_activity,Z= physical_activity,PASS
+K07,Jedna para,,,PASS
+K08,Dwie zgodne pary,?Z+ physical_activity,?Z+ physical_activity,PASS
+K09,Cztery zgodne pary,?Z+ physical_activity,?Z+ physical_activity,PASS
+K10,Trzy poprawy na cztery,,,PASS
+K11,Pięć zgodnych par,Z+ physical_activity,Z+ physical_activity,PASS
+K12,Dwie kategorie na wpis,P learning,P learning,PASS
+K13,Miejsce i towarzystwo,P outdoor|S withOthers,P outdoor|S withOthers,PASS
+K14,Powtarzany tylko marsz,,,PASS
+K15,Dwie pisownie jednej nazwy,,,PASS
+K16,Niepełne pomiary,?Z+ physical_activity,?Z+ physical_activity,PASS
+K17,"Mediana parzysta, różne znaki",,,PASS
+K18,Udział 60%,,,PASS
+K19,Udział 70%,Z+ physical_activity,Z+ physical_activity,PASS
+K20,Udział 7/11,,,PASS
+K21,"Zmiana +0,50",Z+ physical_activity,Z+ physical_activity,PASS
+K22,"Zmiana +0,40",,,PASS
+K23,"Zmiana −0,50",Z- physical_activity,Z- physical_activity,PASS
+K24,"Bez zmian 80%, średnia +0,5",,,PASS
+K25,"Bez zmian 80%, średnia +0,4",Z= physical_activity,Z= physical_activity,PASS
+K26,"Różnica średnich 0,4",,,PASS
+K27,"Różnica średnich 0,5",P outdoor,P outdoor,PASS
+K28,"Różnica średnich 0,6",P outdoor,P outdoor,PASS
+K29,Porównanie 4 do 5,,,PASS
+K30,Porównanie 5 do 5,P outdoor,P outdoor,PASS
+K31,Trzy oceny 4/5,?P physical_activity,?P physical_activity,PASS
+K32,Jedna ocena poniżej 4,,,PASS
+K33,Pięć ocen 5 bez grupy odniesienia,,,PASS
+K34,Tylko jeden rodzaj wspiera zmianę,,,PASS
+K35,Niższa kategoria bez odwracania,,,PASS
+K36,"Po bez przed, różnica miejsc",S outdoor,S outdoor,PASS
+K37,Identyczne porównania dwóch miar,P outdoor,P outdoor,PASS
+K38,Dwie miary o przeciwnym kierunku,P outdoor|S indoor,P outdoor|S indoor,PASS
+K39,Jaccard 8/10,Z+ physical_activity,Z+ physical_activity,PASS
+K40,Jaccard 7/10,Z+ physical_activity|Z+ relaxation,Z+ physical_activity|Z+ relaxation,PASS
+K41,Wstępna zmiana i przyjemność,?Z+ physical_activity,?Z+ physical_activity,PASS
+K42,Pełna i wstępna,Z+ physical_activity|?P other,Z+ physical_activity|?P other,PASS
+K43,Limit trzech i remis,P creativity|P learning|P physical_activity,P creativity|P learning|P physical_activity,PASS
+K44,Pierwszeństwo dziesięciu par,Z+ learning|Z- other,Z+ learning|Z- other,PASS
+K45,Wsparcie średniej tylko przez jedną nazwę,,,PASS
+K46,"Dwie skrajności, średnia zero",,,PASS
+K47,Brak zmiany w dwóch parach,?Z= physical_activity,?Z= physical_activity,PASS
+K48,Wstępne pogorszenie,?Z- physical_activity,?Z- physical_activity,PASS
+K49,"Zaokrąglenie 50/101 do 0,50",,,PASS
+K50,Jedna wysoka aktywność w dwóch miejscach,,,PASS
+K51,"Miejsce × towarzystwo, układ 2×2",P outdoor|S withOthers,P outdoor|S withOthers,PASS
+K52,Średnia ujemna przy 70% popraw,,,PASS
+K53,"Wysoka przyjemność bez poprawy, porównanie",Z= physical_activity|P outdoor|Z= indoor,Z= physical_activity|P outdoor|Z= indoor,PASS
+K54,Dwie oceny 5 bez par,,,PASS
+K55,Połowa par w każdą stronę,,,PASS
+K56,Sześć zer bez pomiarów w dwóch wpisach,Z= physical_activity,Z= physical_activity,PASS
