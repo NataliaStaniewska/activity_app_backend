@@ -1,0 +1,14 @@
+flowchart TD
+ A["POST /recommendations/generate"] --> B["Blokada konta · zapisane ID<br/>i historia młodsza niż 7 dni"]
+ B --> C{"Zachowany klucz<br/>tego żądania?"}
+ C -->|Tak| D["Poprzednia seria bez nieaktywnych<br/>i zapisanych, bez uzupełniania"]
+ C -->|Nie| E["Quiz, przyjemność i zmiany nastroju<br/>→ wektor użytkownika"]
+ E --> F["Aktywny katalog bez zapisanych ID<br/>→ podobieństwo cosinusowe"]
+ F --> G["Próg globalny i kolejność pul<br/>widoczność, wykonanie"]
+ G --> H{"Dostępny kandydat<br/>i mniej niż 3 wyniki?"}
+ H -->|Tak| I["Próg lokalny, podobieństwo par<br/>i pokrycie preferencji"]
+ I --> J["Maksimum MMR z karą za niedawny pokaz"]
+ J --> K["Dodaj pozycję i zaktualizuj pokrycie"]
+ K --> H
+ H -->|Nie| L["Uzasadnienia, flaga powtórki,<br/>zapis serii i ograniczenie historii do 50"]
+ D & L --> M["Odpowiedź · 0–3 propozycje"]

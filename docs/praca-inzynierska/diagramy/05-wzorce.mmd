@@ -1,0 +1,13 @@
+flowchart TD
+ A["Wpisy właściciela z badanego okresu"] --> B["Grupowanie według kategorii,<br/>miejsca i towarzystwa"]
+ B --> C["Pełne pary · różnice po − przed"]
+ B --> D["Wszystkie wpisy · przyjemność i ocena po"]
+ C --> E["Kierunek, udział, średnia zmiana<br/>i zgodność różnych aktywności"]
+ D --> F["Porównanie średnich grup<br/>lub wstępna wysoka przyjemność"]
+ E & F --> G["Kandydaci pełni i wstępni"]
+ G --> H{"Jest pełny kandydat<br/>i wolne miejsce?"}
+ H -->|Tak| I["Wybierz według priorytetu,<br/>wymiaru, miary i wsparcia"]
+ I --> J["Usuń wybranego i powtórzenia"]
+ J --> H
+ H -->|Nie| K["Jeżeli jest miejsce, dodaj<br/>najwyżej jedną odrębną wstępną"]
+ K --> L["0–3 obserwacje z uzasadnieniem"]

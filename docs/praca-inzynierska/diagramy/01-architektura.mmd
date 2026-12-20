@@ -1,0 +1,19 @@
+flowchart TB
+ subgraph device["Urządzenie użytkownika"]
+  V["Flutter · ekrany i modele"] <--> C["AuthApi · ActivitiesApi"]
+  C --- S["SessionGate · SessionRefresh"]
+  S <--> K["FlutterSecureStorage"]
+ end
+ subgraph server["Serwer aplikacji"]
+  R["Uvicorn → FastAPI<br/>trasowanie i walidacja Pydantic"]
+  R --> A["Konto i weryfikacja sesji"]
+  R --> D["Dziennik, katalog<br/>quiz i lista pomysłów"]
+  R --> T["Statystyki i wzorce"]
+  R --> M["Profil, MMR i rotacja"]
+  A & D & T & M --> O["SQLAlchemy · sesja i transakcje"]
+ end
+ C <-->|"REST · JSON · Bearer dla zasobów prywatnych"| R
+ O <-->|"SQL"| P[("PostgreSQL")]
+ L["Alembic"] -.->|"wersjonowanie schematu"| P
+ A --> E["Mailpit lokalnie<br/>lub Resend"]
+ A <-->|"opcjonalnie"| G["Google OAuth / OIDC"]

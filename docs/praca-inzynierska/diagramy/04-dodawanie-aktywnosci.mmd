@@ -1,0 +1,14 @@
+flowchart TD
+ A["Formularz aktywności"] --> B{"Źródło nazwy"}
+ B -->|Katalog| C["Wyszukaj aktywną pozycję<br/>i zachowaj jej ID"]
+ B -->|Wpis własny| D["Wprowadź nazwę"]
+ C & D --> E["Data, kategorie, kontekst,<br/>oceny i emocje"]
+ E --> F["POST /activities · Bearer"]
+ F --> G{"Ważna sesja?"}
+ G -->|Nie| H["401 · obsługa sesji w kliencie"]
+ G -->|Tak| I{"Poprawne pola, tagi<br/>i opcjonalne ID katalogowe?"}
+ I -->|Nie| J["422 · brak zapisu"]
+ I -->|Tak| K["Przypisz ID właściciela z sesji"]
+ K --> L["SQLAlchemy · wpis i powiązania tagów"]
+ L --> M["COMMIT i odczyt rekordu"]
+ M --> N["201 · otwarcie historii"]

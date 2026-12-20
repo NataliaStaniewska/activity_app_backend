@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor U as Użytkownik
+    participant F as Flutter
+    participant A as FastAPI
+    participant D as PostgreSQL
+    participant M as Poczta
+    alt Nowe konto, dostępny adres
+        U->>F: E-mail i hasło
+        F->>A: POST /auth/register
+        A->>D: Próba, skrót hasła i wyzwanie
+        A-->>F: 202 · identyfikator i sekret próby
+        A->>M: Zadanie wysłania linku
+        F->>A: POST /auth/registration/session
+        A-->>F: 202 · oczekiwanie
+        M-->>U: Link z tokenem we fragmencie
+        U->>A: GET strony i POST potwierdzenia w przeglądarce
+        A->>D: Weryfikacja i utworzenie konta
+        F->>A: POST /auth/registration/session z dowodem
+        A->>D: Sprawdzenie i wykorzystanie próby
+    else Istniejące konto z hasłem
+        U->>F: E-mail i hasło
+        F->>A: POST /auth/login
+        A->>D: Pobranie konta i skrótu
+        A->>A: Weryfikacja hasła i stanu konta
+    end
+    alt Prawidłowe dane i ważna próba lub poprawne logowanie
+        A->>D: Zapis sesji i skrótów tokenów
+        A-->>F: 200 · konto i para tokenów
+        F->>F: Chroniony zapis danych odświeżenia
+        F-->>U: Quiz lub ekran główny
+    else Odmowa
+        A-->>F: Brak nowej sesji
+        F-->>U: Komunikat
+    end

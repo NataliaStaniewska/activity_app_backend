@@ -1,0 +1,118 @@
+erDiagram
+    direction LR
+    apple_revocation_jobs {
+        uuid id PK
+    }
+    catalog_activity_groups {
+        integer id PK
+    }
+    demo_import_runs {
+        varchar import_key PK
+    }
+    tags {
+        integer id PK
+    }
+    users {
+        uuid id PK
+    }
+    auth_sessions {
+        varchar token_digest PK
+        uuid user_id FK
+    }
+    catalog_activities {
+        integer id PK
+        integer group_id FK "NULL"
+    }
+    device_sessions {
+        uuid id PK
+        uuid user_id FK
+    }
+    external_identities {
+        uuid id PK
+        uuid user_id FK
+    }
+    password_credentials {
+        uuid user_id PK, FK
+    }
+    pending_registrations {
+        uuid id PK
+        uuid verified_user_id FK "NULL"
+    }
+    recommendation_batches {
+        uuid user_id PK, FK
+        uuid request_id PK
+    }
+    user_feature_preferences {
+        uuid user_id PK, FK
+        varchar kind PK
+        varchar value PK
+    }
+    user_tag_preferences {
+        uuid user_id PK, FK
+        integer tag_id PK, FK
+    }
+    access_tokens {
+        varchar token_digest PK
+        uuid session_id FK
+    }
+    account_challenges {
+        uuid id PK
+        uuid user_id FK "NULL"
+        uuid registration_id FK "NULL"
+        uuid session_id FK "NULL"
+        varchar legacy_session_digest FK "NULL"
+    }
+    activities {
+        integer id PK
+        uuid user_id FK "NULL"
+        integer catalog_activity_id FK "NULL"
+    }
+    catalog_activity_features {
+        integer catalog_activity_id PK, FK
+        varchar kind PK
+        varchar value PK
+    }
+    catalog_activity_tags {
+        integer catalog_activity_id PK, FK
+        integer tag_id PK, FK
+    }
+    refresh_tokens {
+        varchar token_digest PK
+        uuid session_id FK
+        integer successor_generation FK "NULL"
+    }
+    saved_activities {
+        integer id PK
+        uuid user_id FK
+        integer catalog_activity_id FK "NULL"
+    }
+    activity_tags {
+        integer activity_id PK, FK
+        integer tag_id PK, FK
+    }
+    users ||..o{ auth_sessions : "user_id"
+    catalog_activity_groups |o..o{ catalog_activities : "group_id"
+    users ||..o{ device_sessions : "user_id"
+    users ||..o{ external_identities : "user_id"
+    users ||--o| password_credentials : "user_id"
+    users |o..o{ pending_registrations : "verified_user_id"
+    users ||--o{ recommendation_batches : "user_id"
+    users ||--o{ user_feature_preferences : "user_id"
+    tags ||--o{ user_tag_preferences : "tag_id"
+    users ||--o{ user_tag_preferences : "user_id"
+    device_sessions ||..o{ access_tokens : "session_id"
+    auth_sessions |o..o{ account_challenges : "legacy_session_digest, user_id"
+    pending_registrations |o..o{ account_challenges : "registration_id"
+    device_sessions |o..o{ account_challenges : "session_id, user_id"
+    users |o..o{ account_challenges : "user_id"
+    catalog_activities |o..o{ activities : "catalog_activity_id"
+    users |o..o{ activities : "user_id"
+    catalog_activities ||--o{ catalog_activity_features : "catalog_activity_id"
+    catalog_activities ||--o{ catalog_activity_tags : "catalog_activity_id"
+    tags ||--o{ catalog_activity_tags : "tag_id"
+    device_sessions ||..o{ refresh_tokens : "session_id"
+    refresh_tokens |o..o{ refresh_tokens : "session_id, successor_generation"
+    catalog_activities |o..o{ saved_activities : "catalog_activity_id"
+    users ||..o{ saved_activities : "user_id"
+    activities ||--o{ activity_tags : "activity_id"
+    tags ||--o{ activity_tags : "tag_id"
