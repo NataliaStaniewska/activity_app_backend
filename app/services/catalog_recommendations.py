@@ -19,6 +19,7 @@ from app.models.user import UserFeaturePreference, UserTagPreference
 
 Feature = tuple[str, str]
 Vector = Mapping[Feature, float]
+RECENCY_PENALTY = 0.25
 
 _CONTEXT_LABELS = {
     ("location", "indoor"): "wewnątrz",
@@ -254,6 +255,7 @@ def rank_with_mmr(
     config: CatalogRecommendationConfig = DEFAULT_CATALOG_RECOMMENDATION_CONFIG,
     *,
     category_tags: Mapping[Feature, frozenset[Feature]] | None = None,
+    recent_ranks: Mapping[int, int] | None = None,
 ) -> list[RankedCandidate]:
     relevance = {
         item.id: round(cosine_similarity(profile, item.vector), 12)
@@ -263,13 +265,24 @@ def rank_with_mmr(
     covered: set[Feature] = set()
     selected: list[RankedCandidate] = []
 
-    # Within new entries and then repeats, exhaust positive matches before exploration.
-    for repeated, positive in ((False, True), (False, False), (True, True), (True, False)):
+    if recent_ranks is None:
+        tiers = [(None, False, True), (None, False, False), (None, True, True), (None, True, False)]
+        minimum_relevance = 0.0
+    else:
+        # Keep the relevance floor independent of recency, then exhaust fresh matches.
+        tiers = [
+            (seen, performed, bool(profile))
+            for seen in (False, True)
+            for performed in (False, True)
+        ]
+        minimum_relevance = max(relevance.values(), default=0.0) * config.coverage_min_relevance_ratio
+    for seen, repeated, positive in tiers:
         pool = [
             item for item in candidates
             if (item.id in performed_ids) == repeated
-            and relevance[item.id] >= 0
+            and relevance[item.id] >= minimum_relevance
             and (relevance[item.id] > 0) == positive
+            and (recent_ranks is None or (item.id in recent_ranks) == seen)
         ]
         quality_floor = max((relevance[item.id] for item in pool), default=0.0)
         quality_floor *= config.coverage_min_relevance_ratio
@@ -298,6 +311,7 @@ def rank_with_mmr(
                 return (
                     config.mmr_lambda * relevance[item.id]
                     - (1 - config.mmr_lambda) * redundancies[item.id]
+                    - (RECENCY_PENALTY / recent_ranks[item.id] if recent_ranks is not None and seen else 0.0)
                 )
 
             item = min(
@@ -378,6 +392,9 @@ def recommend_catalog_activities(
     db: Session,
     user_id: UUID,
     config: CatalogRecommendationConfig = DEFAULT_CATALOG_RECOMMENDATION_CONFIG,
+    *,
+    excluded_ids: frozenset[int] = frozenset(),
+    recent_ranks: Mapping[int, int] | None = None,
 ) -> list[Recommendation]:
     """Read-only service; callers supply the authenticated owner's ID."""
     profile = build_user_profile(db, user_id, config)
@@ -387,7 +404,7 @@ def recommend_catalog_activities(
         .options(selectinload(CatalogActivity.features), selectinload(CatalogActivity.tags))
         .order_by(CatalogActivity.code)
     )
-    candidates = [_catalog_candidate(item, config) for item in catalog]
+    candidates = [_catalog_candidate(item, config) for item in catalog if item.id not in excluded_ids]
     return [
         Recommendation(
             catalog_activity_id=result.candidate.id,
@@ -400,6 +417,6 @@ def recommend_catalog_activities(
         )
         for result in rank_with_mmr(
             candidates, profile.vector, profile.performed_ids, config,
-            category_tags=profile.category_tags,
+            category_tags=profile.category_tags, recent_ranks=recent_ranks,
         )
     ]

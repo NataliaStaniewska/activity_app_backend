@@ -10,3 +10,4 @@ class CatalogRecommendationRead(BaseModel):
 
 class CatalogRecommendationsResponse(BaseModel):
     recommendations: list[CatalogRecommendationRead] = Field(max_length=3)
+    reused_previous: bool = Field(default=False, serialization_alias="reusedPrevious")
