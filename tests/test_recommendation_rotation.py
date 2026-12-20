@@ -152,7 +152,7 @@ def test_postgres_upgrade_and_concurrent_rotation(monkeypatch, user_session, db_
         assert saved_id not in _ids(second) + _ids(third)
         assert {frozenset(_ids(second)), frozenset(_ids(third))} & {frozenset(_ids(first))}
         with engine.connect() as connection:
-            assert connection.scalar(sa.text("select version_num from alembic_version")) == "20261209_15"
+            assert connection.scalar(sa.text("select version_num from alembic_version")) == "20261220_16"
             assert connection.scalar(sa.select(sa.func.count()).select_from(RecommendationBatch)) == 3
             assert connection.scalar(sa.select(User.id)) == user.id
             assert connection.scalar(sa.select(sa.func.count()).select_from(CatalogActivity)) == 7

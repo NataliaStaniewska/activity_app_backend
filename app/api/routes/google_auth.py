@@ -48,14 +48,15 @@ def _rate(request, limit, action):
         raise _too_many_attempts(limit.get_expiry())
 
 
-def _begin(db, request, *, device=None):
+def _begin(db, request, *, device=None, operation=None):
     config = google_config()
     recovery_cipher()
     _rate(request, start_limit, "google-start")
     state, nonce, proof = (token_urlsafe(32) for _ in range(3))
     challenge = urlsafe_b64encode(sha256(proof.encode()).digest()).decode().rstrip("=")
     attempt = AccountChallenge(
-        provider="google", purpose="provider_link" if device else "provider_login",
+        provider="google", purpose="provider_reauth" if operation else ("provider_link" if device else "provider_login"),
+        operation=operation,
         user_id=device.user_id if device else None, session_id=device.id if device else None,
         secret_digest=digest(state), nonce_digest=digest(nonce), oauth_proof_digest=digest(proof),
         expires_at=datetime.now(timezone.utc) + LIFETIME,
@@ -191,6 +192,8 @@ def finish(data: OAuthProof, request: Request, db: DB):
             db.flush()
             db.add(ExternalIdentity(user_id=user.id, provider="google", issuer=GOOGLE_ISSUER,
                                     subject=subject, last_used_at=now))
+        # A completed login challenge has no user FK. Consume it in the same transaction.
+        db.delete(attempt)
         return issue_session(db, user)
     except IntegrityError:
         db.rollback()
