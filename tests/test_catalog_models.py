@@ -69,7 +69,7 @@ def test_variants_features_and_optional_entry_tags(session):
     indoor = CatalogActivity(
         code="museum_walk", name="Spacer po muzeum", group=group, tags=[quiet],
     )
-    user = User(email="a@example.com", password_hash="test-only")
+    user = User(email="a@example.com")
     session.add_all([outdoor, indoor, user])
     session.flush()
 
@@ -98,8 +98,8 @@ def test_variants_features_and_optional_entry_tags(session):
 
 def test_preferences_and_entry_tags_are_scoped_to_their_owners(session):
     nature = Tag(code="nature", label="Natura")
-    a = User(email="a@example.com", password_hash="test-only")
-    b = User(email="b@example.com", password_hash="test-only")
+    a = User(email="a@example.com")
+    b = User(email="b@example.com")
     a.tag_preferences.append(UserTagPreference(tag=nature))
     b.tag_preferences.append(UserTagPreference(tag=nature))
     session.add_all([a, b])
@@ -144,7 +144,7 @@ def test_duration_must_be_positive_when_known(session):
 
 def test_tag_joins_enforce_unique_pairs_and_valid_foreign_keys(session):
     tag = Tag(code="nature", label="Natura")
-    user = User(email="a@example.com", password_hash="test-only")
+    user = User(email="a@example.com")
     catalog = CatalogActivity(code="walk", name="Spacer", tags=[tag])
     user.tag_preferences.append(UserTagPreference(tag=tag))
     session.add_all([user, catalog])

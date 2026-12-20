@@ -27,9 +27,9 @@ def test_catalog_idea_is_saved_once_per_account(client, db_session, user_session
     assert client.get("/saved-activities", headers=owner).json() == [idea]
 
 
-def test_manual_idea_can_be_read_and_deleted_after_new_login(client):
+def test_manual_idea_can_be_read_and_deleted_after_new_login(client, register_verified):
     credentials = {"email": "manual-ideas@example.com", "password": "example-password-for-test"}
-    assert client.post("/auth/register", json=credentials).status_code == 202
+    assert register_verified(credentials).status_code == 202
 
     def sign_in():
         token = client.post("/auth/login", json=credentials).json()["access_token"]

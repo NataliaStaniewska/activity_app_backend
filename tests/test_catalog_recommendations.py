@@ -57,7 +57,6 @@ def _activity(code, category, *, tags=(), name=None, group=None, active=True):
 def _user(email, tags=()):
     return User(
         email=email,
-        password_hash="test-only",
         tag_preferences=[UserTagPreference(tag=tag) for tag in tags],
     )
 

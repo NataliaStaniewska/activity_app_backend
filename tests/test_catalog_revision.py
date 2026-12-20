@@ -88,7 +88,7 @@ def _seed_baseline(session_factory):
             db.add(activity)
         db.flush()
 
-        user = User(email="catalog-revision@example.com", password_hash="test-only")
+        user = User(email="catalog-revision@example.com")
         db.add(user)
         db.flush()
         for code in ("walk", "beanbag_target"):

@@ -217,13 +217,13 @@ def test_preferences_are_isolated_between_accounts(
 
 
 def test_preferences_survive_logout_and_a_new_login(
-    client, quiz_tags,
+    client, register_verified, quiz_tags,
 ):
     from app.api.routes.auth import rate_storage
 
     rate_storage.reset()
     credentials = {"email": "feature-relogin@example.com", "password": "TestoweHasło2026"}
-    assert client.post("/auth/register", json=credentials).status_code == 202
+    assert register_verified(credentials).status_code == 202
 
     def login():
         response = client.post("/auth/login", json=credentials)

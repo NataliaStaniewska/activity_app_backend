@@ -64,7 +64,7 @@ def db_session():
 def user_session(db_session):
     def create(email):
         token = token_urlsafe(32)
-        user = User(email=email, password_hash="unused-test-hash")
+        user = User(email=email)
         db_session.add(user)
         db_session.flush()
         db_session.add(AuthSession(
@@ -102,3 +102,39 @@ def valid_activity():
         "dislikes": None,
         "notes": "Spacer w parku",
     }
+
+
+@pytest.fixture(autouse=True)
+def captured_account_mail(monkeypatch):
+    from app.api.routes.auth import rate_storage
+    from app.services import account_mail
+
+    rate_storage.reset()
+    messages = []
+    monkeypatch.setattr(account_mail, "send_mail", lambda *message: messages.append(message))
+    monkeypatch.setenv("MAIL_PROVIDER", "mailpit")
+    monkeypatch.setenv("ACCOUNT_LINK_ORIGIN", "http://127.0.0.1:8000")
+    yield messages
+    rate_storage.reset()
+
+
+@pytest.fixture
+def register_verified(client, captured_account_mail):
+    def register(credentials):
+        previous = len(captured_account_mail)
+        response = client.post("/auth/register", json=credentials)
+        if response.status_code == 202 and len(captured_account_mail) > previous:
+            token = captured_account_mail[-1][2].split("#")[1].splitlines()[0]
+            assert client.post("/auth/email/action/verify", data={
+                "token": token,
+            }).status_code == 200
+        return response
+
+    return register
+
+
+@pytest.fixture(autouse=True)
+def session_recovery_key(monkeypatch):
+    from cryptography.fernet import Fernet
+
+    monkeypatch.setenv("AUTH_RECOVERY_KEY", Fernet.generate_key().decode())

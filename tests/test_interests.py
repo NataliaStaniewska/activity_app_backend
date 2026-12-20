@@ -114,12 +114,12 @@ def test_invalid_interests_do_not_complete_onboarding(client, user_session, tags
 
 
 @pytest.mark.parametrize("skip", [True, False])
-def test_save_or_skip_persists_across_new_sessions(client, tags, skip):
+def test_save_or_skip_persists_across_new_sessions(client, register_verified, tags, skip):
     from app.api.routes.auth import rate_storage
 
     rate_storage.reset()
     credentials = {"email": "onboarding@example.com", "password": "TestoweHasło2026"}
-    assert client.post("/auth/register", json=credentials).status_code == 202
+    assert register_verified(credentials).status_code == 202
 
     def login():
         response = client.post("/auth/login", json=credentials)

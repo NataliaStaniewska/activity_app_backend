@@ -30,5 +30,12 @@ class UserRead(BaseModel):
 
 class SessionRead(BaseModel):
     access_token: str
+    refresh_token: str
+    access_expires_at: datetime
     token_type: str = "bearer"
     user: UserRead
+
+
+class RefreshCredentials(BaseModel):
+    refresh_token: SecretStr = Field(min_length=43, max_length=43)
+    attempt_id: SecretStr = Field(min_length=43, max_length=43)

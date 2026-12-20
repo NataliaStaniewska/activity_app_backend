@@ -50,7 +50,7 @@ alembic upgrade head
 alembic current
 ```
 
-Oczekiwana rewizja bieżącej aplikacji to `20261122_09 (head)`. Przed
+Oczekiwana rewizja bieżącej aplikacji to `20261209_14 (head)`. Przed
 aktualizacją istniejącej bazy wykonaj zweryfikowaną kopię i sprawdź na jej
 odtworzeniu przejście przez brakujące rewizje. Instrukcje poniżej opisują
 osobno migracje słownika i właścicieli wpisów.
@@ -165,81 +165,98 @@ istniejących aktywności do kont. Jeśli baza jest jeszcze przed `20261120_03`,
 zwykłe `upgrade` uruchomi też wcześniejszą migrację słownika. Do testu kont
 użyj osobnej bazy, żeby zachować istniejące rekordy demonstracyjne.
 
-### Osobna baza do testu na symulatorze iOS
+### Mailpit i osobna baza testowa
 
-W katalogu `activity_app_backend`, z uruchomioną lokalną usługą PostgreSQL z
-Docker Compose i skonfigurowanym `.env`, wykonaj poniższe kroki. Baza
-`activity_app_auth_test` musi być nowa. Używaj wyłącznie fikcyjnego e-maila
-i hasła przeznaczonego do tego testu.
+Uruchom lokalną skrzynkę poleceniem `docker compose up -d mailpit`.
+Panel jest dostępny na Macu pod `http://127.0.0.1:8025`, a SMTP
+pod `127.0.0.1:1025`. Oba porty są wystawione tylko na pętli zwrotnej.
+Mailpit nie wysyła wiadomości do rzeczywistych odbiorców.
+
+W terminalu backendu ustaw `DATABASE_URL` na nową, pustą bazę testową.
+Nie uruchamiaj tego przepływu na bazie z danymi użytkowników. Domyślne
+ustawienia mailowe są podane w `.env.example`.
 
 ```bash
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-docker compose exec -T db sh -ec '
-  export PGPASSWORD="$POSTGRES_PASSWORD"
-  exec createdb -h 127.0.0.1 -U "$POSTGRES_USER" activity_app_auth_test
-'
-```
-
-Po pomyślnym utworzeniu nowej bazy w tym samym terminalu przełącz adres,
-uruchom migracje i FastAPI na adresie dostępnym lokalnie na Macu:
-
-```bash
-export DATABASE_URL="$(python - <<'PYCODE'
-from dotenv import dotenv_values
-from sqlalchemy.engine import make_url
-
-url = make_url(dotenv_values(".env")["DATABASE_URL"])
-print(url.set(database="activity_app_auth_test").render_as_string(hide_password=False))
-PYCODE
-)"
+export MAIL_PROVIDER=mailpit
+export ACCOUNT_LINK_ORIGIN=http://127.0.0.1:8001
 python -m alembic upgrade head &&
 python -m alembic current &&
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --no-proxy-headers
 ```
 
-Wynik `alembic current` powinien wskazywać `20261122_09 (head)`. Jeśli chcesz
-sprawdzić również katalog i rekomendacje, zaimportuj katalog zgodnie z
-instrukcją dla nowej bazy, używając tego samego testowego `DATABASE_URL`.
+Na symulatorze iOS uruchom Fluttera z
+`--dart-define=API_BASE_URL=http://127.0.0.1:8001`. Na fizycznym iPhonie
+skieruj istniejący zaufany lokalny proxy HTTPS na port 8001. Ustaw jego
+adres HTTPS zarówno w `ACCOUNT_LINK_ORIGIN` przed uruchomieniem backendu,
+jak i w `API_BASE_URL` przy uruchomieniu Fluttera. Proxy ma obsługiwać
+ścieżki `/auth/email/action/*` i `/auth/email/action.js`. Panel Mailpit
+pozostaje dostępny tylko na Macu. Link można otworzyć na Macu albo
+przenieść w całości na iPhone'a i otworzyć w Safari.
 
-W osobnym terminalu, w katalogu `activity_app`:
+1. Zarejestruj fikcyjny adres i hasło od 12 do 128 znaków. Spróbuj
+   zalogować się przed potwierdzeniem. Logowanie powinno się nie udać.
+2. Otwórz wiadomość z Mailpit. Samo otwarcie strony niczego nie zapisuje.
+   Kliknij „Potwierdź adres e-mail”, jeśli rejestracja była Twoja. Wróć
+   do aplikacji inicjującej rejestrację. Po wykryciu potwierdzenia aplikacja
+   loguje automatycznie i otwiera quiz. Na innym urządzeniu zaloguj się hasłem.
+   „Wyślij link ponownie” na ekranie oczekiwania dotyczy tej samej próby.
+   Próba automatycznego logowania jest ważna maksymalnie 24 godziny.
+3. Na ekranie logowania wybierz „Nie pamiętam hasła”. Otwórz nową
+   wiadomość z Mailpit, ustaw nowe hasło i zaloguj się nim. Poprzednie
+   hasło i tokeny wszystkich urządzeń powinny przestać działać.
+4. W ustawieniach konta zgłoś zmianę adresu. Otwórz wiadomość dla nowej
+   skrzynki i potwierdź zmianę obecnym hasłem. Nie wylogowuj się przed
+   potwierdzeniem. Wróć do ustawień i wybierz „Odśwież aktualny adres”.
+
+Linki są ważne 30 minut i działają jednokrotnie. Dotychczasowe konta
+zachowują możliwość logowania, ale reset hasła przez e-mail wymaga
+potwierdzonego adresu. Istniejący użytkownik może zweryfikować adres przez
+„Wyślij ponownie link potwierdzający” i podanie obecnego hasła na stronie.
+
+### Sesje urządzeń
+
+Przed uruchomieniem backendu ustaw `AUTH_RECOVERY_KEY_FILE` na ścieżkę do
+pliku z kluczem Fernet poza repozytorium lub ustaw `AUTH_RECOVERY_KEY`
+z magazynu sekretów. Używaj tego samego klucza po restarcie i we wszystkich
+procesach jednego środowiska. Wygeneruj go raz, z ograniczonym dostępem do
+pliku. Brak lub błąd klucza blokuje wydawanie i odnowienie nowych sesji.
 
 ```bash
-open -a Simulator
-flutter pub get
-flutter devices
-DEVICE_ID="WKLEJ_ID_SYMULATORA_Z_LISTY"
-flutter run -d "$DEVICE_ID" --dart-define=API_BASE_URL=http://localhost:8001
+umask 077
+export AUTH_RECOVERY_KEY_FILE="$(mktemp /tmp/activity-app-recovery.XXXXXXXX)"
+python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())' > "$AUTH_RECOVERY_KEY_FILE"
 ```
 
-1. Wybierz „Utwórz konto”, podaj testowy adres e-mail oraz hasło od 12 do
-   128 znaków. Rejestracja wraca do ekranu logowania.
-2. Wpisz błędne hasło, a potem poprawne. Po pierwszym poprawnym logowaniu
-   zapisz lub pomiń quiz zainteresowań, aby przejść do ekranu głównego.
-   Zamknij i ponownie uruchom aplikację, aby sprawdzić odczyt tokenu
-   z Keychain i weryfikację sesji przez `/auth/me`.
-3. Przejdź do „Ustawienia” → „Wyloguj się” i potwierdź. Po ponownym
-   uruchomieniu aplikacja powinna pokazać formularz logowania.
+Access token wygasa po 10 minutach. Flutter trzyma go w pamięci, a w
+bezpiecznym magazynie zapisuje refresh token i identyfikator trwającej
+próby odnowienia. Każde skuteczne odnowienie przesuwa granicę 90 dni
+nieaktywności. Pary wydaje logowanie hasłem, wymiana dowodu rejestracji
+i `POST /auth/refresh`. Serwer może zwrócić dokładnie poprzednią
+odpowiedź w ciągu 60 sekund wyłącznie dla tej samej próby i nadal
+aktualnego następcy. Niedozwolone ponowne użycie odwołuje sesję urządzenia.
+Zakodowana odpowiedź odzyskiwania jest przechowywana w postaci
+zaszyfrowanej i czyszczona przy kolejnej rotacji lub odwołaniu rodziny.
 
-Flutter zezwala na HTTP dla logowania wyłącznie w lokalnym debug buildzie.
-Backend ma pozostać dostępny tylko lokalnie. Po zakończeniu pracy zamknij
-terminal lub użyj `unset DATABASE_URL`, by wyjść z konfiguracji bazy testowej.
+Dotychczasowe tokeny Bearer wydane przed wdrożeniem działają do
+pierwotnego wygaśnięcia. Przy następnym logowaniu użytkownik otrzyma
+sesję urządzenia. Wylogowanie ze wszystkich urządzeń oraz zmiana lub
+reset hasła odwołują także te starsze tokeny.
 
-### Zakres ochrony
+### Logowanie Google
 
-- `POST /auth/register` zwraca `202` zarówno dla nowego, jak i istniejącego
-  adresu. `POST /auth/login` zwraca sesję albo ogólny błąd `401`.
-- `GET /auth/me` i `POST /auth/logout` wymagają ważnego tokenu Bearer.
-  Sesja wygasa po 24 godzinach, a wylogowanie usuwa ją po stronie serwera.
-  Backend zapisuje wyłącznie skrót tokenu i hash Argon2id hasła.
-- Limity w jednym procesie obejmują 20 prób logowania na minutę z IP, 5 na
-  minutę dla pary IP i e-mail oraz 10 rejestracji na godzinę z IP.
-  Weryfikacja adresu przez e-mail, reset hasła i współdzielony limiter
-  wymagają osobnego etapu.
-- `POST /activities`, `GET /activities`, `GET /activities/{id}`,
-  `PUT /activities/{id}`, `DELETE /activities/{id}`, `GET /statistics`
-  i `POST /recommendations/generate` wymagają Bearer. Każde konto widzi
-  wyłącznie własne wpisy. Cudzy, archiwalny lub brakujący wpis zwraca `404`.
+[Konfiguracja Google Cloud i test na iPhonie](docs/google-sign-in.md).
+
+### Resend
+
+Ustaw `MAIL_PROVIDER=resend`, `MAIL_FROM` w zweryfikowanej domenie,
+`ACCOUNT_LINK_ORIGIN` z osiągalnym HTTPS oraz `RESEND_API_KEY` w magazynie
+sekretów środowiska. Wyłącz śledzenie kliknięć dla wiadomości z linkami
+dotyczącymi konta. [Konfiguracja domeny w Resend](https://resend.com/docs/dashboard/domains/introduction)
+
+Odpowiedź `202` oznacza przyjęcie żądania. Wysyłka działa w tle jednego
+procesu, bez trwałej kolejki. Przy błędzie dostarczenia można ponowić
+żądanie z aplikacji. Limity prób również działają w pamięci procesu.
 
 ## Migracja właścicieli aktywności
 

@@ -96,7 +96,7 @@ def test_repeated_import_keeps_ids_metadata_and_user_data(session_factory):
     seed = load_catalog()
     with session_factory.begin() as db:
         calm = Tag(code="calm", label=seed.tags["calm"])
-        user = User(email="catalog-test@example.com", password_hash="test-only")
+        user = User(email="catalog-test@example.com")
         user.tag_preferences.append(UserTagPreference(tag=calm))
         db.add(user)
         db.flush()

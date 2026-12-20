@@ -2,10 +2,11 @@ from datetime import datetime
 from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, String, Uuid, false, func
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, String, UniqueConstraint, Uuid, false, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+from app.models.account_auth import DeviceSession, ExternalIdentity, PasswordCredential
 from app.models.catalog import FEATURE_CHECK
 
 if TYPE_CHECKING:
@@ -20,7 +21,7 @@ class User(Base):
 
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
     email: Mapped[str] = mapped_column(String(254), unique=True, nullable=False)
-    password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
@@ -32,6 +33,15 @@ class User(Base):
         Boolean, server_default=false(), nullable=False,
     )
 
+    password_credential: Mapped[PasswordCredential | None] = relationship(
+        cascade="all, delete-orphan", passive_deletes=True,
+    )
+    external_identities: Mapped[list[ExternalIdentity]] = relationship(
+        cascade="all, delete-orphan", passive_deletes=True,
+    )
+    device_sessions: Mapped[list[DeviceSession]] = relationship(
+        cascade="all, delete-orphan", passive_deletes=True,
+    )
     tag_preferences: Mapped[list["UserTagPreference"]] = relationship(
         cascade="all, delete-orphan", passive_deletes=True,
     )
@@ -42,6 +52,7 @@ class User(Base):
 
 class AuthSession(Base):
     __tablename__ = "auth_sessions"
+    __table_args__ = (UniqueConstraint("token_digest", "user_id", name="uq_auth_sessions_digest_owner"),)
 
     token_digest: Mapped[str] = mapped_column(String(64), primary_key=True)
     user_id: Mapped[UUID] = mapped_column(
