@@ -1,5 +1,7 @@
 # 4. Przebieg funkcji aplikacji
 
+> Rozdział dokumentuje wersję z etapu 6. Zmiany dotyczące usuwania konta, kontaktu, zgód i schematu 20261220_16 opisano w [rozdziale 7](07-prywatnosc-i-cykl-zycia-konta.md).
+
 [Wymagania](01-wymagania.md) · [Model danych](03-model-danych.md) · [Algorytmy](05-algorytmy.md)
 
 ## 4.1. Rejestracja i dostęp do konta

@@ -1,13 +1,13 @@
 # Activity App — analiza prawna i ochrona danych osobowych
 
 **Etap 5 · Zadanie 3 APD · 20 grudnia 2026 r.**
-Zakres techniczny obejmuje backend `7d0e922` i Flutter `cec71e3`. Późniejsze commity badawcze nie zmieniają kodu aplikacji.
+Analizę początkową przeprowadzono na backendzie `7d0e922` i Flutterze `cec71e3`. **Aktualizacja etapu 7** uwzględnia zmiany względem backendu `058d56f` i klienta `f7d3294`. [Rozdział 7](praca-inzynierska/07-prywatnosc-i-cykl-zycia-konta.md) opisuje mechanizmy, testy i ograniczenia po wdrożeniu. Wyniki w sekcji 8 pozostają historycznym protokołem etapu 5.
 
 ## 1. Cel, zakres i granica wniosku
 
 Celem jest ustalenie, jakie dane są potrzebne do prowadzenia dziennika, analizy zależności i personalizacji propozycji oraz jak system je chroni. Przyjęto kontekst polski i unijny. Ocena odnosi się do zadania APD opisanego przez autorkę. Jest materiałem do rozdziału pracy, nie certyfikatem zgodności, opinią o konkretnym wdrożeniu ani pełną oceną skutków dla ochrony danych (DPIA).
 
-**Wniosek dla pracy.** Na potrzeby demonstracji z fikcyjnymi kontami i historiami wystarczy udokumentować zabezpieczenia, granice oraz warunki przyszłego wdrożenia. Nie stwierdzono potrzeby dopisywania modułu praw użytkownika dla samego eksperymentu. Dopuszczenie choćby kilku osób do wprowadzania rzeczywistych danych zmienia ocenę. Największe otwarte kwestie to kwalifikacja informacji o zdrowiu, podstawa prawna, informowanie uczestników, faktyczna obsługa żądań i retencja.
+**Wniosek dla pracy.** Demonstracja na danych syntetycznych może korzystać z projektu dokumentu, izolowanej bazy i Mailpita. Wdrożono usunięcie konta, warunkową kontrolę zgód, obsługę kontaktu oraz narzędzie retencji. Zatwierdzenie treści, danych administratora, podstaw prawnych, czasów retencji i kwalifikacji DPIA pozostaje poza zakresem decyzji programisty.
 
 | Sytuacja | Znaczenie prawne i praktyczne |
 |---|---|
@@ -31,11 +31,12 @@ Dane wprowadza się w aplikacji Flutter. API FastAPI identyfikuje użytkownika, 
 | Quiz | Stan przejścia lub pominięcia | Wybrane tagi, kategoria, miejsce, towarzystwo. Można pominąć quiz. | Preferencje powiązane z użytkownikiem. Katalog i słowniki same w sobie są wspólne. |
 | Na później | Właściciel, nazwa, ID pozycji zapisu, flaga pochodzenia | Kategoria, odwołanie do katalogu, klucz nazwy ręcznej | [SavedActivity](../app/models/saved_activity.py). Własna nazwa może zawierać dane osoby trzeciej. |
 | Statystyki i rekomendacje | Obliczone agregaty, obserwacje i profil cech. Przy generowaniu serii także UUID żądania, użytkownik, czas, lista wyników i flaga powtórki | Nazwy, kategorie, ID i uzasadnienia zwróconych pozycji, możliwość pustej serii | Wektor i agregaty obliczane na żądanie. [RecommendationBatch](../app/models/recommendation_batch.py) utrwala odpowiedź, która może ujawniać zainteresowania i wcześniejszą poprawę samopoczucia. |
+| Decyzje o zgodach | W trybie zatwierdzonym właściciel, zakres, wersja, decyzja i czas | Brak wpisu oznacza brak zgody | [ConsentEvent](../app/models/consent.py). Odrębnie uzasadnić przechowywanie dowodów po wycofaniu. Usuwane z kontem. |
 | Dane techniczne | Adres klienta odczytywany przy limitowaniu, klucze liczników prób | Logi serwera i proxy, poczta, archiwa, ewentualne kopie urządzeń | Liczniki aplikacji w pamięci procesu. Nie ustalono treści ani retencji rzeczywistych logów infrastruktury. |
 
 **Przepływ do odbiorców.** [Logowanie Google](../app/services/google_identity.py) kieruje przeglądarkę do dostawcy z identyfikatorem klienta, adresem powrotu, zakresem openid email oraz parametrami state, nonce i PKCE. Dostawca obsługuje logowanie, widzi typowe metadane połączenia, a serwer wymienia kod na token i weryfikuje tożsamość. [Obsługa poczty](../app/services/account_mail.py) domyślnie używa lokalnego Mailpita. Opcjonalny Resend otrzymuje przez HTTPS nadawcę, adresata, temat i tekst z jednorazowym odnośnikiem. Dostęp do wiadomości daje dostęp do odnośnika. Lokalny Mailpit nie jest usługą wysyłki do rzeczywistych odbiorców.
 
-W sprawdzonych ścieżkach nie stwierdzono wysyłania dziennika ani notatek do Google, Resend lub zewnętrznego modelu rekomendacyjnego. Nie wykonywano analizy ruchu sieciowego na urządzeniu. Flutter pokazuje opcjonalny adres wsparcia, a przycisk wysłania formularza jest nieaktywny. Nie potwierdzono włączenia zewnętrznych usług w konkretnej instalacji.
+W sprawdzonych ścieżkach nie stwierdzono wysyłania dziennika ani notatek do Google, Resend lub zewnętrznego modelu rekomendacyjnego. Nie wykonywano analizy ruchu sieciowego na urządzeniu. Flutter pozwala otworzyć aplikację pocztową lub skopiować skonfigurowany adres. Treść wiadomości i jej wysłanie kontroluje użytkownik. Nie potwierdzono aktywacji usług w rzeczywistej instalacji.
 
 **Profilowanie.** [Usługa](../app/services/catalog_recommendations.py) łączy quiz, historię cech, oceny i różnicę samopoczucia z pełnych par. Wykorzystuje podobieństwo cosinusowe, różnicowanie MMR, wykluczenia zapisanych pozycji i historię serii. Teksty notatek, adres e-mail, emocje oraz pola opisowe upodobań nie wchodzą bezpośrednio do wektora. [Wyniki walidacji](walidacja-rekomendacji.md) potwierdzają zmianę rankingu przy zmianie sygnałów. Opisowe statystyki nie zawsze są profilowaniem. Automatyczna ocena preferencji i przewidywanie dopasowania dla identyfikowalnej osoby odpowiadają art. 4 pkt 4 RODO. Dobrowolna propozycja nie wiąże użytkownika, nie decyduje o leczeniu, uprawnieniach ani dostępie do usług. W obecnym celu brak przesłanek równie znaczącego skutku z art. 22 ust. 1. Zmiana celu wymaga ponownej oceny według [wytycznych WP251rev.01 zatwierdzonych przez EROD](https://www.edpb.europa.eu/endorsed-wp29-guidelines_en).
 
@@ -89,16 +90,16 @@ Ocena „test” oznacza zaliczony scenariusz na danych sztucznych. „Kod” oz
 | Klient Flutter | **Test i kod.** FlutterSecureStorage dla sesji, próby odświeżenia i rejestracji. iOS Keychain z unlocked_this_device, Android allowBackup=false. Testy obejmują zmianę konta, 401 i odświeżanie. | Nie potwierdzono zachowania każdej wersji systemu, kopii urządzeń ani ochrony ekranów na urządzeniu odblokowanym. |
 | Izolacja danych | **Test.** [Wpisy](../app/api/routes/activities.py), statystyki, preferencje, pomysły i [serie](../app/api/routes/recommendations.py) są wiązane z właścicielem sesji. Kontrola odczytu i modyfikacji cudzych danych. | To kontrola aplikacyjna. Nie potwierdza ograniczeń konta DBA ani zasad dostępu do zrzutów. |
 | HTTPS | **Test klienta i kod.** Flutter w lib/services/api_transport.dart dopuszcza poświadczenia przez HTTPS. HTTP tylko w debug dla localhost, 127.0.0.1, ::1 i 10.0.2.2. Sprawdzono odrzucenie zdalnego HTTP i obsługę błędu TLS. | Kontrola klienta nie dowodzi konfiguracji serwera. Przed dostępem spoza komputera sprawdzić certyfikat, zaufanie urządzenia, zakończenie TLS i brak publicznego wejścia HTTP do API. |
-| Baza i sieć | **Konfiguracja.** [Compose](../compose.yaml) publikuje 5432:5432 bez adresu hosta. [Połączenie](../app/db/session.py) korzysta z konfiguracji środowiska. | Domyślna publikacja może objąć wszystkie interfejsy według [dokumentacji Dockera](https://docs.docker.com/engine/network/port-publishing/). Dostępność z sieci nie została sprawdzona. Ograniczyć zasięg, sprawdzić rolę aplikacji, szyfrowanie nośnika i TLS przy połączeniu zdalnym. |
+| Baza i sieć | [Compose](../compose.yaml) wiąże port PostgreSQL z 127.0.0.1. Sprawdzono klienta FastAPI na osobnym projekcie z portem dynamicznym i tymczasową bazą. | Zmiana pliku nie zmienia uruchomionego kontenera. Głównego kontenera nie odtwarzano. Nadal konieczna jest ocena uprawnień, nośnika i TLS przy dostępie zdalnym. |
 | Poczta | **Test.** Rejestracja i reset z prawdziwym lokalnym Mailpitem w izolacji. Porty 1025 i 8025 Compose wiąże z pętlą zwrotną. Token umieszczany po znaku # w odnośniku, potwierdzenie przez POST. Adapter Resend testowany z atrapą. | Wiadomości zawierają sekrety jednorazowe. Lokalny SMTP bez TLS wyłącznie do prób. Nie potwierdzono retencji dostawcy, dostarczalności ani ochrony realnej skrzynki. |
 | Sekrety | **Metadane i kod.** Lokalny .env jest ignorowany przez Git i ma tryb 0600. Klucz odzyskiwania może pochodzić ze środowiska lub pliku. | Nie oceniano zawartości ani rotacji kluczy, całej historii Git lub dostępu do hosta. Nie publikować konfiguracji, logów i certyfikatów prywatnych. |
-| Kopie | **Dokumentacja i metadane.** [README](../README.md) opisuje pg_dump i kontrolę archiwum. Zaobserwowano katalog kopii poza repozytorium z uprawnieniami 0700. | Nie otwierano kopii. Nie ustalono kompletności, szyfrowania, harmonogramu ani skuteczności odtworzenia. Wolumen nie zastępuje kopii. |
-| Usuwanie i dostęp | **Częściowo, test i kod.** Można odczytać i zmieniać część danych, usunąć własny wpis i zapisany pomysł. W lib/screens/settings_screen.dart „Usuń konto” ma onTap: null. W [routerach API](../app/main.py) brak ścieżki pełnego usunięcia konta. | Brak potwierdzonej kompletnej procedury dostępu, kopii i usunięcia. Wylogowanie lub zablokowanie konta nie usuwa danych. |
-| Informacja i kontakt | **Kod.** „Polityka prywatności” i „Regulamin” otwierają ekrany zastępcze. Formularz kontaktowy nie wysyła wiadomości. | Przed pozyskiwaniem prawdziwych danych potrzebne są informacja i działający kontakt. RODO nie wymaga konkretnej nazwy ekranu ani osobnego regulaminu. Obowiązki usługowe poza RODO wymagają odrębnej kwalifikacji. |
+| Kopie | Odczytano spisy sześciu zrzutów. Wszystkie mają sekcję danych activities, cztery również users i auth_sessions. Cztery pliki 0644 leżą w katalogu 0755, dwa 0600 w prywatnych katalogach 0700. | Sprawdzić dostęp do plików i ograniczyć go po uzgodnieniu. Nie sprawdzano zawartości rekordów, kompletności ani możliwości odtworzenia. |
+| Usuwanie i dostęp | **Test.** Dostęp do własnych wpisów i transakcyjne usunięcie konta po potwierdzeniu hasłem lub powiązaną tożsamością Google. | Ręczna obsługa kopii i innych praw nadal wymaga ustalenia odpowiedzialności, kanału i weryfikacji procesu po odtworzeniu. |
+| Informacja i kontakt | **Test.** Wspólny projekt informacji przed rejestracją i w ustawieniach, otwieranie poczty i kopiowanie adresu po konfiguracji. | Potrzebne są rzeczywiste dane, zatwierdzenie treści i dostępna skrzynka. Regulamin nadal jest widokiem zastępczym. |
 
 ## 5. Retencja i możliwość wykonania żądania
 
-**Termin ważności nie oznacza fizycznego usunięcia.** W badanym kodzie nie ustalono istnienia uniwersalnego harmonogramu czyszczenia. Nie sprawdzano niezależnych zadań administratora systemu.
+**Termin ważności nie oznacza fizycznego usunięcia.** W etapie 7 powstało [narzędzie retencji](../scripts/privacy_retention.py) z wycofaniem transakcji jako trybem domyślnym. Nie wprowadzono harmonogramu ani arbitralnych okresów. Udana wymiana kodu przy logowaniu Google usuwa wykorzystane wyzwanie w tej samej transakcji.
 
 | Zasób | Faktyczny warunek działania | Minimalna decyzja dla wdrożenia |
 |---|---|---|
@@ -110,7 +111,7 @@ Ocena „test” oznacza zaliczony scenariusz na danych sztucznych. „Kod” oz
 
 **Dlaczego samo usunięcie użytkownika z tabeli nie wystarczy.** [Migracja własności](../alembic/versions/20261121_05_isolate_activities.py) wiąże aktywne wpisy z użytkownikiem bez ON DELETE CASCADE. Istniejące powiązania mogą blokować usunięcie konta. Archiwizacja bez właściciela nie gwarantuje anonimowości treści. [Migracja rejestracji](../alembic/versions/20261207_12_registration_device_proof.py) ustawia verified_user_id na NULL po usunięciu użytkownika, pozostawiając potencjalnie e-mail i skrót. Kaskady obejmują m.in. zwykłe poświadczenia, tożsamości, sesje urządzeń i ich tokeny, preferencje, pomysły oraz serie. Wyjątki i powiązania pośrednie wymagają osobnej weryfikacji.
 
-**Minimalny test akceptacyjny przed pilotażem.** Na odizolowanej kopii schematu z dwoma fikcyjnymi kontami sprawdzić kolejno potwierdzenie tożsamości i zakres żądania, wydanie kopii, unieważnienie sesji, usunięcie danych pierwszego konta oraz pozostałości rejestracji i odpowiedzi. Sprawdzić niezmienność drugiego konta, kopie, wiadomości, logi i brak przywrócenia usuniętych danych po odtworzeniu. Udokumentować wyjątki i termin zakończenia bez kopiowania treści dziennika. To zalecany test przyszłej procedury. Nie przeprowadzano go na obecnej bazie.
+**Weryfikacja po etapie 7.** Operacja usuwa wpisy oraz powiązane próby rejestracji przed usunięciem użytkownika. W izolacji potwierdzono usunięcie danych A, pozostawienie konta B i katalogu, odwołanie sesji i wycofanie nieudanej transakcji. Nadal trzeba sprawdzić organizacyjny proces wydawania kopii, obsługę odbiorców i ponowne zastosowanie usunięć po odtworzeniu archiwum.
 
 ## 6. Ocena ryzyka dla osób
 
@@ -121,7 +122,7 @@ Ocena jakościowa dotyczy wariantu z ludźmi przed potwierdzeniem zabezpieczeń 
 | Ujawnienie stanu psychicznego, rutyny lub danych osób trzecich | Wysoki ze względu na możliwość powiązania czasu, tekstu i konta | Ograniczyć pola, wyjaśnić zakres, unikać danych innych osób, kontrolować dostęp i podstawy z art. 9. |
 | Nieuprawniony odczyt bazy, kopii, logu OAuth lub poczty | Wysoki skutek, faktyczna dostępność nieustalona | Sprawdzić interfejsy, zaporę, uprawnienia, TLS, szyfrowanie kopii i redakcję logów. |
 | Przejęcie sesji lub ujawnienie cudzych danych | Wysoki skutek, prawdopodobieństwo ograniczone przez testowane zabezpieczenia | Zachować testy izolacji, rotację i wylogowanie. Chronić klucz odzyskiwania. |
-| Pozostawienie danych po wygaśnięciu lub żądaniu usunięcia | Wysoki z uwagi na wskazane relacje i brak wykazanej procedury | Harmonogram, wykaz zależności, test usunięcia i odtworzenia. |
+| Pozostawienie danych po wygaśnięciu lub żądaniu usunięcia | Wysoki skutek w razie odtworzenia starej kopii lub niewdrożenia retencji | Zatwierdzić reguły i harmonogram, sprawdzić wykonanie procedury odtwarzania. |
 | Niezrozumienie profilowania lub potraktowanie korelacji jako porady | Umiarkowany przy dobrowolnych sugestiach | Wyjaśnić źródła i ograniczenia rekomendacji. Nie przedstawiać obserwacji jako diagnozy ani gwarancji poprawy. |
 | Utrata historii po awarii | Umiarkowany do wysokiego zależnie od czasu prowadzenia dziennika | Weryfikować odtworzenie i dostępność na odizolowanym środowisku. |
 
@@ -142,7 +143,7 @@ Ocena jakościowa dotyczy wariantu z ludźmi przed potwierdzeniem zabezpieczeń 
 
 ### C. Usprawnienia bez wykazanej konieczności dla obecnej pracy
 
-Samoobsługowy eksport i usunięcie konta, panel do obsługi wniosków oraz dodatkowe metody logowania nie są potrzebne do demonstracji syntetycznej. Przy większej skali lub odmiennych zasadach dystrybucji część tych rozwiązań może stać się uzasadniona albo wymagana. Nie proponuje się rozbudowy mechanizmu rekomendacji.
+Samoobsługowy eksport, panel zgłoszeń i dodatkowe metody logowania nie są potrzebne do demonstracji syntetycznej. Usuwanie własnego konta wdrożono na osobne polecenie w etapie 7.
 
 ## 8. Dowody i ograniczenia weryfikacji
 

@@ -1,5 +1,7 @@
 # 1. Cel i wymagania systemu Activity App
 
+> Rozdział dokumentuje wersję z etapu 6. Zmiany dotyczące usuwania konta, kontaktu, zgód i schematu 20261220_16 opisano w [rozdziale 7](07-prywatnosc-i-cykl-zycia-konta.md).
+
 **Podstawa opracowania.** W dostępnych materiałach projektu nie odnaleziono oryginalnego dokumentu APD. Cel przyjęto z opisu przekazanego przez autorkę, a wymagania i przypadki użycia odtworzono z kodu, kontraktów API i protokołów badań. Identyfikatory w tym rozdziale służą do powiązania wymagań z wynikami. Nie są numerami z APD ani cytatami z niego.
 
 Dokumentacja opisuje kod aplikacji Flutter `cec71e3` i backendu `7d0e922`, schemat `20261209_15` oraz materiały zebrane do etapu 5. Przy rozpoczęciu dokumentowania lokalne repozytoria miały odpowiednio rewizje `f7d3294` i `4776668`. Różnice względem badanych wersji dotyczą testów i dokumentacji.

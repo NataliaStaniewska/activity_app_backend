@@ -1,5 +1,7 @@
 # 3. Model danych
 
+> Rozdział dokumentuje wersję z etapu 6. Zmiany dotyczące usuwania konta, kontaktu, zgód i schematu 20261220_16 opisano w [rozdziale 7](07-prywatnosc-i-cykl-zycia-konta.md).
+
 [Architektura](02-architektura.md) · [ERD w Mermaid](diagramy/02-erd.mmd) · [Pełny rozmiar SVG](diagramy/02-erd.svg)
 
 ![Diagram kluczy i relacji aplikacji](diagramy/02-erd.svg)
