@@ -1,0 +1,412 @@
+{
+  "cases": {
+    "start": [
+      "",
+      [],
+      "",
+      []
+    ],
+    "ruchQ": [
+      "movement",
+      [],
+      "M",
+      []
+    ],
+    "ciszaQ": [
+      "calm",
+      [],
+      "C",
+      []
+    ],
+    "lekturaQ": [
+      "reading",
+      [],
+      "R",
+      []
+    ],
+    "naturaQ": [
+      "nature",
+      [],
+      "N",
+      []
+    ],
+    "plus": [
+      "",
+      [
+        [
+          "bike_ride",
+          5,
+          null,
+          3
+        ]
+      ],
+      "M",
+      []
+    ],
+    "minus": [
+      "",
+      [
+        [
+          "bike_ride",
+          1,
+          null,
+          3
+        ]
+      ],
+      "",
+      []
+    ],
+    "neutral": [
+      "",
+      [
+        [
+          "bike_ride",
+          3,
+          3,
+          3
+        ]
+      ],
+      "",
+      []
+    ],
+    "poprawa": [
+      "",
+      [
+        [
+          "bike_ride",
+          3,
+          1,
+          5
+        ]
+      ],
+      "M",
+      []
+    ],
+    "spadek": [
+      "",
+      [
+        [
+          "bike_ride",
+          3,
+          5,
+          1
+        ]
+      ],
+      "",
+      []
+    ],
+    "brak1": [
+      "",
+      [
+        [
+          "bike_ride",
+          4,
+          null,
+          1
+        ]
+      ],
+      "M",
+      []
+    ],
+    "brak5": [
+      "",
+      [
+        [
+          "bike_ride",
+          4,
+          null,
+          5
+        ]
+      ],
+      "M",
+      []
+    ],
+    "historia": [
+      "",
+      [
+        [
+          "quiet_reading",
+          5,
+          2,
+          4
+        ],
+        [
+          "tea_pause",
+          4,
+          2,
+          5
+        ]
+      ],
+      "C",
+      []
+    ],
+    "rysunek": [
+      "",
+      [
+        [
+          "sketch",
+          5,
+          2,
+          5
+        ]
+      ],
+      "A",
+      []
+    ],
+    "ruch": [
+      "movement physical_activity outdoor",
+      [
+        [
+          "bike_ride",
+          5,
+          2,
+          5
+        ],
+        [
+          "home_workout",
+          4,
+          3,
+          4
+        ]
+      ],
+      "M",
+      []
+    ],
+    "spokoj": [
+      "calm reading indoor alone",
+      [
+        [
+          "quiet_reading",
+          5,
+          2,
+          4
+        ],
+        [
+          "tea_pause",
+          4,
+          2,
+          5
+        ]
+      ],
+      "C",
+      []
+    ],
+    "konflikt": [
+      "reading calm",
+      [
+        [
+          "bike_ride",
+          5,
+          2,
+          5
+        ],
+        [
+          "home_workout",
+          4,
+          3,
+          4
+        ]
+      ],
+      "",
+      []
+    ],
+    "zapis": [
+      "movement physical_activity outdoor",
+      [
+        [
+          "bike_ride",
+          5,
+          2,
+          5
+        ],
+        [
+          "home_workout",
+          4,
+          3,
+          4
+        ]
+      ],
+      "M",
+      [
+        "walk",
+        "park_walk"
+      ]
+    ],
+    "mieszany": [
+      "movement calm",
+      [
+        [
+          "bike_ride",
+          4,
+          1,
+          5
+        ],
+        [
+          "quiet_reading",
+          4,
+          5,
+          1
+        ]
+      ],
+      "M",
+      []
+    ],
+    "odwrotny": [
+      "movement calm",
+      [
+        [
+          "bike_ride",
+          4,
+          5,
+          1
+        ],
+        [
+          "quiet_reading",
+          4,
+          1,
+          5
+        ]
+      ],
+      "C",
+      []
+    ],
+    "czesciowy": [
+      "reading",
+      [
+        [
+          "quiet_reading",
+          4,
+          1,
+          4
+        ],
+        [
+          "bike_ride",
+          2,
+          null,
+          5
+        ]
+      ],
+      "R",
+      []
+    ]
+  },
+  "labels": {
+    "M": [
+      "walk",
+      "park_walk",
+      "architecture_walk",
+      "errand_walk",
+      "gentle_movement",
+      "seated_movement",
+      "desk_mobility",
+      "dance",
+      "dance_steps",
+      "dance_turns",
+      "soft_ball",
+      "indoor_laps",
+      "outdoor_hopscotch",
+      "balloon_volley",
+      "table_pingpong",
+      "step_and_tap",
+      "orientation_stroll",
+      "mirror_steps",
+      "hallway_route",
+      "rhythm_walk",
+      "basket_shots",
+      "nature_trail_walk",
+      "bike_ride",
+      "home_stretch",
+      "home_workout",
+      "park_frisbee",
+      "phone_free_stroll",
+      "evening_yoga",
+      "evening_stroll"
+    ],
+    "C": [
+      "quiet_reading",
+      "poem_reading",
+      "audiobook_pause",
+      "nature_watch",
+      "cloud_shapes",
+      "bird_listening",
+      "tea_pause",
+      "coloring",
+      "window_break",
+      "knitting_sample",
+      "comic_pause",
+      "day_highlights",
+      "soft_video",
+      "library_corner",
+      "slow_snack",
+      "garden_reading",
+      "music_listening",
+      "nature_sounds_pause",
+      "breathing_pause",
+      "evening_yoga",
+      "reading_nook"
+    ],
+    "R": [
+      "quiet_reading",
+      "poem_reading",
+      "comic_pause",
+      "library_corner",
+      "garden_reading",
+      "small_reading_club",
+      "local_history",
+      "curious_article",
+      "hobby_article"
+    ],
+    "A": [
+      "sketch",
+      "gesture_sketch",
+      "shadow_sketch",
+      "paper_craft",
+      "paper_collage",
+      "paper_folds",
+      "watercolor_card",
+      "fabric_pattern",
+      "comic_strip",
+      "lettering",
+      "postcard_message",
+      "room_moodboard",
+      "still_life",
+      "paper_puppet",
+      "book_cover",
+      "imaginary_map",
+      "digital_collage",
+      "joint_collage",
+      "coloring",
+      "photo_frame_craft"
+    ],
+    "N": [
+      "nature_trail_walk",
+      "park_walk",
+      "nature_watch",
+      "cloud_shapes",
+      "bird_listening",
+      "garden_reading",
+      "plant_guide",
+      "garden_water",
+      "plant_corner",
+      "flower_arrangement",
+      "weather_notes"
+    ]
+  },
+  "config": {
+    "category_weight": 2.0,
+    "tag_weight": 2.0,
+    "location_weight": 0.5,
+    "company_weight": 0.5,
+    "quiz_weight": 1.0,
+    "rating_weight": 1.0,
+    "mood_weight": 0.5,
+    "mmr_lambda": 0.6,
+    "same_group_similarity_floor": 0.75,
+    "max_pair_similarity": 0.75,
+    "coverage_min_relevance_ratio": 0.4,
+    "coverage_min_preference_ratio": 0.1,
+    "limit": 3
+  },
+  "penalty": 0.25,
+  "catalog_sha256": "10d017cf8381732edcec94d88e094c241140d34bd34a8c6efc70eeafc4e61fb8"
+}

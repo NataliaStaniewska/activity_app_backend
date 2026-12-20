@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="590" viewBox="0 0 880 590">
+<rect width="880" height="590" fill="white"/><g font-family="Arial,sans-serif" fill="#152e46">
+<text x="25" y="36" font-size="25">Trafność syntetyczna i różnorodność</text>
+<text x="25" y="63" font-size="15">16 profili z etykietą  /  ILD dla serii z co najmniej dwiema pozycjami</text>
+<path d="M155 115v433" stroke="#d3dde6"/>
+<text x="147" y="570" font-size="14">0,0</text>
+<path d="M279 115v433" stroke="#d3dde6"/>
+<text x="271" y="570" font-size="14">0,2</text>
+<path d="M403 115v433" stroke="#d3dde6"/>
+<text x="395" y="570" font-size="14">0,4</text>
+<path d="M527 115v433" stroke="#d3dde6"/>
+<text x="519" y="570" font-size="14">0,6</text>
+<path d="M651 115v433" stroke="#d3dde6"/>
+<text x="643" y="570" font-size="14">0,8</text>
+<path d="M775 115v433" stroke="#d3dde6"/>
+<text x="767" y="570" font-size="14">1,0</text>
+<rect x="155" y="83" width="24" height="14" fill="#125995"/>
+<text x="189" y="96" font-size="16">Precision@3</text>
+<text x="25" y="143" font-size="16">B · baza</text>
+<rect x="155" y="121" width="64.58539999999999" height="15" fill="#125995"/>
+<text x="226.5854" y="134" font-size="14">0,104</text>
+<text x="25" y="197" font-size="16">Q · quiz</text>
+<rect x="155" y="175" width="297.0854" height="15" fill="#125995"/>
+<text x="459.0854" y="188" font-size="14">0,479</text>
+<text x="25" y="251" font-size="16">P · oceny</text>
+<rect x="155" y="229" width="374.5854" height="15" fill="#125995"/>
+<text x="536.5853999999999" y="242" font-size="14">0,604</text>
+<text x="25" y="305" font-size="16">H · historia</text>
+<rect x="155" y="283" width="439.1646" height="15" fill="#125995"/>
+<text x="601.1646000000001" y="296" font-size="14">0,708</text>
+<text x="25" y="359" font-size="16">F · pełny</text>
+<rect x="155" y="337" width="503.75" height="15" fill="#125995"/>
+<text x="665.75" y="350" font-size="14">0,812</text>
+<text x="25" y="413" font-size="16">L · filtry</text>
+<rect x="155" y="391" width="503.75" height="15" fill="#125995"/>
+<text x="665.75" y="404" font-size="14">0,812</text>
+<text x="25" y="467" font-size="16">M · MMR</text>
+<rect x="155" y="445" width="374.5854" height="15" fill="#125995"/>
+<text x="536.5853999999999" y="458" font-size="14">0,604</text>
+<text x="25" y="521" font-size="16">R · rotacja</text>
+<rect x="155" y="499" width="442.3948" height="15" fill="#125995"/>
+<text x="604.3948" y="512" font-size="14">0,714</text>
+<rect x="365" y="83" width="24" height="14" fill="#ad4b19"/>
+<text x="399" y="96" font-size="16">ILD</text>
+<rect x="155" y="140" width="528.7732" height="15" fill="#ad4b19"/>
+<text x="690.7732" y="153" font-size="14">0,853</text>
+<rect x="155" y="194" width="374.0708" height="15" fill="#ad4b19"/>
+<text x="536.0708" y="207" font-size="14">0,603</text>
+<rect x="155" y="248" width="297.4884" height="15" fill="#ad4b19"/>
+<text x="459.4884" y="261" font-size="14">0,480</text>
+<rect x="155" y="302" width="270.4812" height="15" fill="#ad4b19"/>
+<text x="432.4812" y="315" font-size="14">0,436</text>
+<rect x="155" y="356" width="227.9864" height="15" fill="#ad4b19"/>
+<text x="389.9864" y="369" font-size="14">0,368</text>
+<rect x="155" y="410" width="266.2652" height="15" fill="#ad4b19"/>
+<text x="428.2652" y="423" font-size="14">0,429</text>
+<rect x="155" y="464" width="330.8258" height="15" fill="#ad4b19"/>
+<text x="492.8258" y="477" font-size="14">0,534</text>
+<rect x="155" y="518" width="344.05039999999997" height="15" fill="#ad4b19"/>
+<text x="506.05039999999997" y="531" font-size="14">0,555</text>
+</g></svg>

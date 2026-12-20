@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="590" viewBox="0 0 880 590">
+<rect width="880" height="590" fill="white"/><g font-family="Arial,sans-serif" fill="#152e46">
+<text x="25" y="36" font-size="25">Kolejne serie z rotacją</text>
+<text x="25" y="63" font-size="15">16 profili z etykietą  /  17 profili z niezerowym wektorem i wynikami</text>
+<path d="M155 115v433" stroke="#d3dde6"/>
+<text x="147" y="570" font-size="14">0,0</text>
+<path d="M279 115v433" stroke="#d3dde6"/>
+<text x="271" y="570" font-size="14">0,2</text>
+<path d="M403 115v433" stroke="#d3dde6"/>
+<text x="395" y="570" font-size="14">0,4</text>
+<path d="M527 115v433" stroke="#d3dde6"/>
+<text x="519" y="570" font-size="14">0,6</text>
+<path d="M651 115v433" stroke="#d3dde6"/>
+<text x="643" y="570" font-size="14">0,8</text>
+<path d="M775 115v433" stroke="#d3dde6"/>
+<text x="767" y="570" font-size="14">1,0</text>
+<rect x="155" y="83" width="24" height="14" fill="#125995"/>
+<text x="189" y="96" font-size="16">Precision@3</text>
+<text x="25" y="143" font-size="16">Seria 1</text>
+<rect x="155" y="121" width="374.5854" height="15" fill="#125995"/>
+<text x="536.5853999999999" y="134" font-size="14">0,604</text>
+<text x="25" y="197" font-size="16">Seria 2</text>
+<rect x="155" y="175" width="477.9146" height="15" fill="#125995"/>
+<text x="639.9146000000001" y="188" font-size="14">0,771</text>
+<text x="25" y="251" font-size="16">Seria 3</text>
+<rect x="155" y="229" width="490.8354" height="15" fill="#125995"/>
+<text x="652.8353999999999" y="242" font-size="14">0,792</text>
+<text x="25" y="305" font-size="16">Seria 4</text>
+<rect x="155" y="283" width="477.9146" height="15" fill="#125995"/>
+<text x="639.9146000000001" y="296" font-size="14">0,771</text>
+<text x="25" y="359" font-size="16">Seria 5</text>
+<rect x="155" y="337" width="452.0854" height="15" fill="#125995"/>
+<text x="614.0853999999999" y="350" font-size="14">0,729</text>
+<text x="25" y="413" font-size="16">Seria 6</text>
+<rect x="155" y="391" width="452.0854" height="15" fill="#125995"/>
+<text x="614.0853999999999" y="404" font-size="14">0,729</text>
+<text x="25" y="467" font-size="16">Seria 7</text>
+<rect x="155" y="445" width="374.5854" height="15" fill="#125995"/>
+<text x="536.5853999999999" y="458" font-size="14">0,604</text>
+<text x="25" y="521" font-size="16">Seria 8</text>
+<rect x="155" y="499" width="439.1646" height="15" fill="#125995"/>
+<text x="601.1646000000001" y="512" font-size="14">0,708</text>
+<rect x="365" y="83" width="24" height="14" fill="#ad4b19"/>
+<text x="399" y="96" font-size="16">Cosinus</text>
+<rect x="155" y="140" width="385.8694" height="15" fill="#ad4b19"/>
+<text x="547.8694" y="153" font-size="14">0,622</text>
+<rect x="155" y="194" width="358.7568" height="15" fill="#ad4b19"/>
+<text x="520.7568" y="207" font-size="14">0,579</text>
+<rect x="155" y="248" width="354.8074" height="15" fill="#ad4b19"/>
+<text x="516.8073999999999" y="261" font-size="14">0,572</text>
+<rect x="155" y="302" width="331.9542" height="15" fill="#ad4b19"/>
+<text x="493.9542" y="315" font-size="14">0,535</text>
+<rect x="155" y="356" width="338.4332" height="15" fill="#ad4b19"/>
+<text x="500.4332" y="369" font-size="14">0,546</text>
+<rect x="155" y="410" width="308.1214" height="15" fill="#ad4b19"/>
+<text x="470.1214" y="423" font-size="14">0,497</text>
+<rect x="155" y="464" width="293.2786" height="15" fill="#ad4b19"/>
+<text x="455.2786" y="477" font-size="14">0,473</text>
+<rect x="155" y="518" width="292.1688" height="15" fill="#ad4b19"/>
+<text x="454.1688" y="531" font-size="14">0,471</text>
+</g></svg>
