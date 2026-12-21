@@ -10,7 +10,7 @@
 
 **Rysunek 3.** Dwie drogi uzyskania sesji aplikacji przy użyciu adresu e-mail i hasła. Na rysunku pokazano pojedynczą iterację oczekiwania. [Mermaid](diagramy/03-rejestracja-logowanie.mmd).
 
-Przy rejestracji klient wysyła adres i hasło o długości 12–128 znaków. POST `/auth/register` zwraca 202 oraz dane próby. Sama odpowiedź nie potwierdza utworzenia konta. Dla dopuszczonej próby serwer tworzy rekord oczekujący, oblicza skrót hasła i zleca wysyłkę linku. Próba trwa do 24 godzin, a link 30 minut. Otwarcie strony przez GET nie potwierdza adresu. Właściwe potwierdzenie wymaga POST.
+Przy rejestracji klient wysyła adres i hasło o długości 15–128 znaków (w wersji z etapu 6 było to 12–128). Zasady dotyczą też resetu i zmiany hasła. [Uzasadnienie i wyniki testów](poprawki-interfejsu.md). POST `/auth/register` zwraca 202 oraz dane próby. Sama odpowiedź nie potwierdza utworzenia konta. Dla dopuszczonej próby serwer tworzy rekord oczekujący, oblicza skrót hasła i zleca wysyłkę linku. Próba trwa do 24 godzin, a link 30 minut. Otwarcie strony przez GET nie potwierdza adresu. Właściwe potwierdzenie wymaga POST.
 
 Aplikacja odpytuje POST `/auth/registration/session` z identyfikatorem i sekretem urządzenia. Dla oczekującej próby otrzymuje 202, po skutecznym potwierdzeniu i sprawdzeniu dowodu 200 z sesją. Dla próby wygasłej lub już odebranej może otrzymać 410. Dostępne jest ponowienie wysyłki. [Realizacja rejestracji](../../app/api/routes/account_email.py).
 
