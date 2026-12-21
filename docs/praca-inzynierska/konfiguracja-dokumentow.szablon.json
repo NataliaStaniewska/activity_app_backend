@@ -1,0 +1,32 @@
+{
+  "approved": false,
+  "version": null,
+  "published": null,
+  "controller": null,
+  "controller_address": null,
+  "contact": null,
+  "dpo": null,
+  "account_basis": null,
+  "security_basis": null,
+  "correspondence_basis": null,
+  "recipients": null,
+  "transfers": null,
+  "retention": null,
+  "consent_evidence": null,
+  "withdrawal": null,
+  "health_basis": null,
+  "terms": {
+    "approved": false,
+    "version": null,
+    "published": null,
+    "provider": null,
+    "address": null,
+    "eligibility": null,
+    "requirements": null,
+    "contract": null,
+    "fees": null,
+    "termination": null,
+    "complaints": null,
+    "changes": null
+  }
+}

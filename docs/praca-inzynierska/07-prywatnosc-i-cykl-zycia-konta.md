@@ -1,5 +1,7 @@
 # 7. Prywatność i cykl życia konta
 
+> Stan historyczny. Od etapu 10 nie ma domyślnego trybu synthetic. Obowiązuje [instrukcja uruchomienia i dokumentów](10-konfiguracja-uzytkowa.md).
+
 **Stan opracowania · 21.12.2026 · etap 7.** Punktem wyjścia były backend `058d56f` i Flutter `f7d3294`. Rozdział aktualizuje stan opisany w rozdziałach 1–6. Dotyczy prototypu badawczego w Polsce. Nie potwierdza zgodności organizacji z RODO. [Analiza prawna i inwentaryzacja danych](../analiza-prawna-ochrona-danych.md) zawiera szersze uzasadnienie.
 
 ## 7.1. Cele i ocena prawna

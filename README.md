@@ -1,5 +1,7 @@
 # Activity App Backend
 
+> Od etapu 10 samo ustawienie DATABASE_URL nie wystarcza do uruchomienia API. Przed poniższymi poleceniami wybierz [jawny tryb i konfigurację dokumentów](docs/praca-inzynierska/10-konfiguracja-uzytkowa.md). Do demonstracji stosuj [skrypt izolowany](docs/praca-inzynierska/08-demonstracja-ios.md). Nie kieruj trybu demo do bazy głównej.
+
 Backend aplikacji Activity App oparty na FastAPI, SQLAlchemy 2.x i PostgreSQL.
 Migracje schematu bazy danych są zarządzane przez Alembic.
 

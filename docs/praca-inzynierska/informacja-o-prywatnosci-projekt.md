@@ -1,16 +1,20 @@
 # Informacja o prywatności · PROJEKT DO ZATWIERDZENIA
 
-Wersja projekt-1 · 2026-12-20
+Wersja projekt-2 · 2026-12-21
 
-Odpis z app/core/privacy.py. Wyłącznie dla demonstracji syntetycznej. Wszystkie pola w nawiasach kwadratowych wymagają decyzji administratora. [Opis konfiguracji](07-prywatnosc-i-cykl-zycia-konta.md).
+Odpis z [jednego źródła w API](../../app/core/privacy.py) do recenzji. Tylko demonstracja syntetyczna. Pola w nawiasach kwadratowych wymagają uzupełnienia i zatwierdzenia. [Konfiguracja](10-konfiguracja-uzytkowa.md).
 
 ## Kto odpowiada za dane
 
-Administrator — [controller — do uzupełnienia i zatwierdzenia]. Kontakt — [contact — do uzupełnienia i zatwierdzenia]. Inspektor ochrony danych — [dpo — do uzupełnienia i zatwierdzenia].
+Administrator — [controller — do uzupełnienia i zatwierdzenia]. Adres — [controller_address — do uzupełnienia i zatwierdzenia]. Kontakt — [contact — do uzupełnienia i zatwierdzenia]. Inspektor ochrony danych — [dpo — do uzupełnienia i zatwierdzenia].
 
 ## Konto i bezpieczeństwo
 
 Do utworzenia konta potrzebny jest e-mail i hasło albo tożsamość Google. Bez nich nie uruchomisz konta. Z Google otrzymujemy dane tożsamości i adres e-mail. Przechowujemy identyfikatory, stan konta, skrót hasła przy rejestracji hasłem i dane sesji. Obsługa konta, quizu i zapisanych pomysłów — [account_basis — do uzupełnienia i zatwierdzenia]. Ochrona dostępu, w tym ograniczanie prób na podstawie adresu IP — [security_basis — do uzupełnienia i zatwierdzenia].
+
+## Kontakt i wnioski
+
+Przetwarzamy adres i treść wiadomości, aby odpowiedzieć na pytania, reklamacje i wnioski dotyczące praw. Bez danych kontaktowych nie możemy odpowiedzieć. Podstawy — [correspondence_basis — do uzupełnienia i zatwierdzenia].
 
 ## Dziennik
 
@@ -18,7 +22,7 @@ Przy wpisie podajesz nazwę, datę, kategorie, miejsce, towarzystwo, emocje, prz
 
 ## Personalizacja
 
-Quiz można pominąć. Przy generowaniu propozycji automatycznie oceniamy preferencje z quizu, ocen i zmian nastroju. Porównujemy podobieństwo cech i różnicujemy wyniki z uwzględnieniem wcześniejszych serii i zapisów. Tekstu notatek nie używamy do rankingu. Samodzielnie wybierasz aktywności. Sugestie nie są diagnozą i nie wywołują skutków prawnych.
+Quiz można pominąć. Przy generowaniu propozycji automatycznie oceniamy preferencje z quizu, ocen i zmian nastroju. Porównujemy podobieństwo cech i różnicujemy wyniki z uwzględnieniem wcześniejszych serii i zapisów. Tekstu notatek nie używamy do rankingu. Samodzielnie wybierasz aktywności. Sugestie nie są diagnozą i nie wywołują skutków prawnych. Dopasowanie kolejnych zestawów może się zmieniać.
 
 ## Twoja decyzja
 
@@ -34,11 +38,11 @@ W ustawieniach możesz trwale usunąć konto wraz z wpisami, preferencjami, pomy
 
 ## Jak skorzystać z praw
 
-Napisz na adres kontaktowy w sprawie dostępu i kopii, sprostowania, usunięcia, ograniczenia, przeniesienia lub sprzeciwu, gdy mają zastosowanie. Nie przesyłaj hasła ani notatek. Odpowiadamy zasadniczo w ciągu miesiąca. Możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl). Otwarcie tej informacji nie stanowi zgody.
+Napisz na adres kontaktowy w sprawie dostępu i kopii, sprostowania, usunięcia, ograniczenia, przeniesienia lub sprzeciwu, gdy mają zastosowanie. Nie przesyłaj hasła ani notatek. Odpowiadamy zasadniczo w ciągu miesiąca. Możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl). Otwarcie tej informacji nie stanowi zgody. Możesz wycofać zgodę w dowolnej chwili. Jeżeli podstawą jest uzasadniony interes, możesz wnieść sprzeciw ze względu na swoją szczególną sytuację.
 
 ## Załącznik do oceny administratora
 
-Proponowane oddzielne oświadczenia. Nie są aktywne w projekcie. Otwarcie dokumentu nie rejestruje decyzji.
+Odrębne oświadczenia do rozważenia. W demonstracji nie są aktywne. Odczyt nie rejestruje decyzji.
 
 Wyrażam wyraźną zgodę na przetwarzanie danych mogących ujawniać moje zdrowie w celu prowadzenia dziennika i obliczania statystyk oraz wzorców samopoczucia.
 
