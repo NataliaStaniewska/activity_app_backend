@@ -196,7 +196,7 @@ jak i w `API_BASE_URL` przy uruchomieniu Fluttera. Proxy ma obsługiwać
 pozostaje dostępny tylko na Macu. Link można otworzyć na Macu albo
 przenieść w całości na iPhone'a i otworzyć w Safari.
 
-1. Zarejestruj fikcyjny adres i hasło od 12 do 128 znaków. Spróbuj
+1. Zarejestruj fikcyjny adres i hasło od 15 do 128 znaków. Spróbuj
    zalogować się przed potwierdzeniem. Logowanie powinno się nie udać.
 2. Otwórz wiadomość z Mailpit. Samo otwarcie strony niczego nie zapisuje.
    Kliknij „Potwierdź adres e-mail”, jeśli rejestracja była Twoja. Wróć

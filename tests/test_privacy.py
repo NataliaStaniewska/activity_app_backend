@@ -118,18 +118,28 @@ def test_draft_is_public_without_consent(client, register_verified):
 
 
 def test_consent_scope_versions_and_erasure(pg, client, approved, register_verified, valid_activity):
+    public = client.get("/auth/privacy").json()
+    assert public["approved"] and public["terms"]["approved"]
     register_verified(CREDENTIALS)
     h = headers(login(client))
-    old = client.get("/auth/privacy").json()["version"]
+    old = public["version"]
+    assert pg.scalar(sa.select(ConsentEvent)) is None
     assert old.startswith("test-v1-")
     assert client.get("/statistics", headers=h).status_code == 403
     assert decision(client, h, "journal", "refuse") == 204
+    assert client.get("/activities", headers=h).status_code == 403
     assert client.post("/activities", headers=h, json=valid_activity).status_code == 403
     assert decision(client, h, "recommendations", "grant") == 409
     assert decision(client, h, "journal", "grant") == 204
     assert client.post("/activities", headers=h, json=valid_activity).status_code == 201
     assert client.post("/recommendations/generate", headers=h).status_code == 403
     assert decision(client, h, "recommendations", "grant") == 204
+    uid = pg.scalar(sa.select(User.id))
+    events = pg.scalars(sa.select(ConsentEvent).order_by(ConsentEvent.id)).all()
+    assert [(e.scope, e.decision) for e in events] == [
+        ("journal", "refuse"), ("journal", "grant"), ("recommendations", "grant"),
+    ]
+    assert all(e.user_id == uid and e.version == old and e.created_at for e in events)
     assert client.post("/recommendations/generate", headers=h).status_code == 200
     assert decision(client, h, "recommendations", "withdraw") == 204
     assert pg.scalar(sa.select(RecommendationBatch)) is None

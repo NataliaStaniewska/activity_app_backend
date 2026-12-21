@@ -20,7 +20,7 @@ from app.api.routes.auth import (
     limiter, password_hasher, register_ip_limit,
 )
 from app.models import AccountChallenge, AuthSession, DeviceSession, PasswordCredential, PendingRegistration, User
-from app.schemas.auth import RegistrationCredentials, SessionRead
+from app.schemas.auth import MIN_NEW_PASSWORD, RegistrationCredentials, SessionRead, predictable_password
 from app.services.account_mail import deliver_account_link
 from app.services.device_auth import IDLE_LIFETIME, issue_session, revoke_all
 
@@ -38,13 +38,13 @@ PURPOSE = {
     "reset": "reset_password", "change": "change_email",
 }
 TITLE = {
-    "verify": "Potwierdź adres e-mail",
+    "verify": "Potwierdź swój adres e-mail",
     "verify-existing": "Potwierdź adres e-mail",
     "reset": "Ustaw nowe hasło",
     "change": "Potwierdź zmianę adresu e-mail",
 }
 WEB_HEADERS = {
-    "Content-Security-Policy": "default-src 'none'; script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+    "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
     "Referrer-Policy": "no-referrer",
     "X-Content-Type-Options": "nosniff",
 }
@@ -70,7 +70,7 @@ class CurrentPassword(BaseModel):
 
 
 class PasswordChange(CurrentPassword):
-    new_password: SecretStr = Field(min_length=12, max_length=128)
+    new_password: SecretStr = Field(min_length=MIN_NEW_PASSWORD, max_length=128)
 
 
 class EmailChange(CurrentPassword, EmailRequest):
@@ -78,7 +78,7 @@ class EmailChange(CurrentPassword, EmailRequest):
 
 
 class NewPassword(BaseModel):
-    password: SecretStr = Field(min_length=12, max_length=128)
+    password: SecretStr = Field(min_length=MIN_NEW_PASSWORD, max_length=128)
 
 
 def _normalize(email: str) -> str:
@@ -162,6 +162,8 @@ def _replace_password(db, user, password):
 @router.post("/register", status_code=202, response_model=RegistrationAttemptRead)
 def register(data: RegistrationCredentials, request: Request, db: DB, tasks: BackgroundTasks):
     email = _normalize(data.email)
+    if predictable_password(data.password.get_secret_value(), email):
+        raise HTTPException(422, "predictable_password")
     registration_id, secret = uuid4(), token_urlsafe(32)
     expires_at = datetime.now(timezone.utc) + registration_lifetime
     if _mail_allowed(request, email, "register"):
@@ -258,6 +260,8 @@ def request_reset(data: EmailRequest, request: Request, db: DB, tasks: Backgroun
 @router.post("/password/change", status_code=204, response_class=Response)
 def change_password(data: PasswordChange, request: Request, db: DB, current: CurrentSession):
     user = _reauthenticate(db, request, current, data)
+    if predictable_password(data.new_password.get_secret_value(), user.email):
+        raise HTTPException(422, "predictable_password")
     _replace_password(db, user, data.new_password.get_secret_value())
     db.commit()
     return Response(status_code=204)
@@ -289,11 +293,27 @@ def action_script():
     )
 
 
+@router.get("/email/action.css", include_in_schema=False)
+def action_styles():
+    return Response(
+        "body{margin:0;padding:8vh 20px;background:#fff8f8;color:#604a50;"
+        "font:16px/1.55 system-ui,sans-serif}main{max-width:420px;margin:auto;"
+        "padding:28px;border:1px solid #f1e2e6;border-radius:22px;background:white}"
+        "strong{color:#a44968}h1{font-size:24px;line-height:1.25}input,button{width:100%;"
+        "box-sizing:border-box;font:inherit;border:1px solid #ddbdc8;padding:12px;"
+        "border-radius:14px;margin-top:8px}button{background:#a44968;color:white;"
+        "cursor:pointer;border:none}button[name]{background:#fff3f6;color:#78364b}",
+        media_type="text/css", headers=WEB_HEADERS,
+    )
+
+
 def _page(title, content, status=200):
     return HTMLResponse(
         '<!doctype html><html lang="pl"><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<title>{title} · Activity App</title><main><h1>{title}</h1>{content}</main></html>',
+        '<link rel="stylesheet" href="/auth/email/action.css">'
+        f'<title>{title} · Activity App</title><main><strong>Activity App</strong>'
+        f'<h1>{title}</h1>{content}</main></html>',
         status_code=status, headers=WEB_HEADERS,
     )
 
@@ -303,12 +323,12 @@ def action_page(action: str):
     if action not in PURPOSE:
         return _invalid_link()
     if action == "verify":
-        field = "<p>Potwierdź adres tylko wtedy, gdy to Ty rozpoczęłaś lub rozpocząłeś rejestrację w Activity App.</p>"
+        field = "<p>Jeśli to Ty zakładasz konto, potwierdź adres i wróć do aplikacji.</p>"
     else:
-        label = "Nowe hasło (12–128 znaków)" if action == "reset" else "Obecne hasło"
+        label = f"Nowe hasło ({MIN_NEW_PASSWORD}–128 znaków)" if action == "reset" else "Obecne hasło"
         autocomplete = "new-password" if action == "reset" else "current-password"
         field = (
-            f'<p><label>{label} <input name="password" type="password" maxlength="128" '
+            f'<p><label>{label} <input name="password" type="password" '
             f'autocomplete="{autocomplete}" required></label></p>'
         )
     decline = '<button type="submit" name="decision" value="decline">Odrzuć rejestrację</button>' if action == "verify" else ""
@@ -400,6 +420,9 @@ def _confirm(db, action, token, password, decline):
         elif action == "reset":
             if not owner.email_verified_at or owner.password_credential is None:
                 return _invalid_link()
+            if predictable_password(password, owner.email):
+                return _page("Wybierz mniej przewidywalne hasło",
+                             "<p>Otwórz link ponownie i użyj kilku niezwiązanych ze sobą słów.</p>", 400)
             _replace_password(db, owner, password)
         else:
             if (not _live_session(db, owner.id, challenge.session_id, challenge.legacy_session_digest)
@@ -429,7 +452,7 @@ async def confirm_action(action: str, request: Request, db: DB):
     token, password = values.get("token", ""), values.get("password", "")
     if action not in PURPOSE or not TOKEN.fullmatch(token):
         return _invalid_link(action)
-    if action != "verify" and not 1 <= len(password) <= 128:
+    if action not in {"verify", "reset"} and not 1 <= len(password) <= 128:
         return _invalid_link(action)
     if not limiter.hit(confirm_ip_limit, "account-confirm", _ip(request)) or not limiter.hit(
         sensitive_limit, "account-link", _digest(token),
@@ -439,7 +462,8 @@ async def confirm_action(action: str, request: Request, db: DB):
         try:
             NewPassword(password=password)
         except ValidationError:
-            return _invalid_link()
+            return _page("Sprawdź długość hasła",
+                         f"<p>Otwórz link ponownie i wpisz od {MIN_NEW_PASSWORD} do 128 znaków.</p>", 400)
     # Database operations and Argon2id are blocking.
     decline = action == "verify" and values.get("decision") == "decline"
     return await run_in_threadpool(_confirm, db, action, token, password, decline)

@@ -9,8 +9,33 @@ class LoginCredentials(BaseModel):
     password: SecretStr = Field(min_length=1, max_length=128)
 
 
+MIN_NEW_PASSWORD = 15
+
+
+def predictable_password(value: str, email: str) -> bool:
+    # Compare complete values only. Keep the original value untouched for hashing.
+    candidate = value.casefold()
+    if not candidate:
+        return False
+    if candidate in {
+        email.casefold(), email.partition("@")[0].casefold(),
+        "password1234567", "password12345678", "password123456789",
+        "qwertyuiopasdfghjkl", "qwertyuiopasdfghjklzxcvbnm",
+        "abcdefghijklmnopqrstuvwxyz", "iloveyouiloveyou",
+        "activityapp1234", "activityapp12345", "activityapp2026",
+        "activity app 2026", "activityapp2026!", "tojestmojehasło",
+    }:
+        return True
+    length = len(candidate)
+    return any(
+        candidate == (unit * (length // len(unit) + 1))[:length]
+        for unit in (candidate[:1], "1234567890", "0123456789", "0987654321",
+                     "123", "1234", "12345", "123456", "123456789", "password", "qwerty")
+    )
+
+
 class RegistrationCredentials(LoginCredentials):
-    password: SecretStr = Field(min_length=12, max_length=128)
+    password: SecretStr = Field(min_length=MIN_NEW_PASSWORD, max_length=128)
 
 
 class UserRead(BaseModel):

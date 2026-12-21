@@ -47,7 +47,7 @@ def test_registration_resend_expiry_replay_and_account_disclosure(client, db_ses
     page = client.get("/auth/email/action/verify")
     assert page.status_code == 200 and 'method="post"' in page.text
     assert 'name="password"' not in page.text
-    assert '<button type="submit">Potwierdź adres e-mail</button>' in page.text
+    assert '<button type="submit">Potwierdź swój adres e-mail</button>' in page.text
     assert db_session.scalar(sa.select(User.id)) is None
     assert page.headers["referrer-policy"] == "no-referrer"
     assert client.get("/auth/email/action.js").status_code == 200
@@ -99,7 +99,9 @@ def test_reset_and_password_change_revoke_every_session(client, register_verifie
         response = client.post(endpoint, json={"email": EMAIL})
         assert response.status_code == 202 and response.content == b""
     old, token = map(link_token, captured_account_mail[-2:])
-    assert confirm(client, "reset", token, "short").status_code == 400
+    for invalid in ("short", "a" * 129):
+        response = confirm(client, "reset", token, invalid)
+        assert response.status_code == 400 and "Sprawdź długość hasła" in response.text
     assert confirm(client, "reset", token, NEW_PASSWORD).status_code == 200
     for used in (old, token):
         assert confirm(client, "reset", used, PASSWORD).status_code == 400
@@ -174,6 +176,8 @@ def test_resend_adapter_uses_api_without_real_network(monkeypatch):
     [(url, options)] = calls
     assert url == "https://api.resend.com/emails"
     assert options["json"]["to"] == [EMAIL]
+    assert f'verify#{"a" * 43}"' in options["json"]["html"]
+    assert "30 minut" in options["json"]["html"]
     assert "https://activity.example.com/auth/email/action/verify#" in options["json"]["text"]
 
 
@@ -195,7 +199,12 @@ def test_real_local_mailpit_register_and_reset(client, monkeypatch):
         message = next(item for item in response.json()["messages"] if item["To"][0]["Address"] == email)
         detail = httpx.get(f'{web_url}/api/v1/message/{message["ID"]}', timeout=5)
         detail.raise_for_status()
-        return link_token((None, None, detail.json()["Text"]))
+        content = detail.json()
+        token = link_token((None, None, content["Text"]))
+        if "/verify#" in content["Text"]:
+            assert "Potwierdź swój adres e-mail" in content["HTML"]
+            assert f"/verify#{token}" in content["HTML"]
+        return token
 
     assert client.post("/auth/register", json=credentials(email)).status_code == 202
     assert confirm(client, "verify", newest_token()).status_code == 200
@@ -284,3 +293,36 @@ def test_declined_registration_never_creates_account_or_session(client, db_sessi
     proof = {key: attempt[key] for key in ("registration_id", "device_secret")}
     assert client.post("/auth/registration/session", json=proof).status_code == 410
     assert db_session.scalar(sa.select(User.id)) is None
+
+
+def test_new_password_boundaries_and_screening(client, captured_account_mail):
+    for password in ("ą" * 13 + "b", "a" * 129, "123456789012345", EMAIL, " " * 16):
+        response = client.post("/auth/register", json=credentials(password=password))
+        assert response.status_code == 422 and password not in response.text
+    for password in ("łąka słońce las", "🌿" * 127 + "a"):
+        assert client.post("/auth/register", json=credentials(password=password)).status_code == 202
+    assert len(captured_account_mail) == 2
+
+
+def test_legacy_login_and_new_secret_policy(client, db_session, captured_account_mail):
+    from app.api.routes.auth import password_hasher
+    from app.models import PasswordCredential
+
+    old = "stare hasło!"
+    db_session.add(User(email=EMAIL, email_verified_at=datetime.now(timezone.utc),
+                        password_credential=PasswordCredential(password_hash=password_hasher.hash(old))))
+    db_session.commit()
+    h = sign_in(client, password=old)
+    assert client.post("/auth/password/change", headers=h,
+                       json={"new_password": NEW_PASSWORD}).status_code == 422
+    client.post("/auth/password/reset/request", json={"email": EMAIL})
+    token = link_token(captured_account_mail[-1])
+    for weak in ("krótkie hasło", "123456789012345", EMAIL):
+        r = client.post("/auth/password/change", headers=h,
+                        json={"current_password": old, "new_password": weak})
+        assert r.status_code == 422 and weak not in r.text
+        assert confirm(client, "reset", token, weak).status_code == 400
+    assert client.get("/auth/me", headers=h).status_code == 200
+    assert confirm(client, "reset", token, NEW_PASSWORD).status_code == 200
+    assert client.get("/auth/me", headers=h).status_code == 401
+    assert sign_in(client, password=NEW_PASSWORD)
