@@ -13,7 +13,7 @@ git -C ../activity_app archive HEAD | tar -xf - -C "$work/mobile"
 cd "$work/backend"
 test ! -f .env
 unset PRIVACY_CONFIG SUPPORT_EMAIL GOOGLE_OAUTH_CLIENT_ID GOOGLE_OAUTH_CLIENT_SECRET GOOGLE_OAUTH_REDIRECT_URI RESEND_API_KEY
-export PRIVACY_MODE=synthetic PYTHON_DOTENV_DISABLED=1
+export APP_ENV=demo PRIVACY_MODE=synthetic PYTHON_DOTENV_DISABLED=1
 export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
 test "${#POSTGRES_PASSWORD}" = 48
 pg=$(docker run --pull=never -d --rm --tmpfs /var/lib/postgresql/data:rw,size=512m -p 127.0.0.1::5432 -e POSTGRES_PASSWORD -e POSTGRES_DB=activity_defense postgres:16)
@@ -91,4 +91,4 @@ if [ -d "$hub" ]; then
 else
   open -a Simulator --args -CurrentDeviceUDID "$sim"
 fi
-flutter run --no-pub -d "$sim" --dart-define=API_BASE_URL="$ACCOUNT_LINK_ORIGIN"
+flutter run --no-pub -d "$sim" --dart-define=SYNTHETIC_DEMO=true --dart-define=API_BASE_URL="$ACCOUNT_LINK_ORIGIN"

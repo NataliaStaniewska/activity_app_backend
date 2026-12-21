@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.db.session import get_db
 from app.main import app
+from app.core.privacy import policy
 from app.models import (
     AccessToken, AccountChallenge, ActivityEntry, CatalogActivity, ConsentEvent,
     DeviceSession, ExternalIdentity, PasswordCredential, PendingRegistration,
@@ -60,6 +61,7 @@ def engine():
 
 @pytest.fixture(autouse=True)
 def pg(engine, monkeypatch):
+    policy.cache_clear()
     monkeypatch.delenv("PRIVACY_CONFIG", raising=False)
     monkeypatch.setenv("PRIVACY_MODE", "synthetic")
     factory = sessionmaker(engine, expire_on_commit=False, autoflush=False)
@@ -73,24 +75,34 @@ def pg(engine, monkeypatch):
         c.execute(sa.text("truncate users, pending_registrations, account_challenges, "
                           "catalog_activities, tags, activities cascade"))
     with factory() as s:
-        yield s
+        try:
+            yield s
+        finally:
+            policy.cache_clear()
 
 
 @pytest.fixture
 def approved(monkeypatch, tmp_path):
     path = tmp_path / "policy.json"
     values = dict(approved=True, version="test-v1", published="2026-12-20",
-                  contact="test@example.com", withdrawal="erase", health_basis="explicit_consent")
-    for field in ("controller", "dpo", "account_basis", "security_basis", "retention",
+                  contact="contact@fixture.example.edu.pl", withdrawal="erase", health_basis="explicit_consent")
+    for field in ("controller", "controller_address", "correspondence_basis", "dpo", "account_basis", "security_basis", "retention",
                   "recipients", "transfers", "consent_evidence"):
-        values[field] = "TEST"
+        values[field] = "Treść kontrolna " + field
+    values["terms"] = dict(approved=True, version="reg-1", published="2026-12-20")
+    for key in ("provider", "address", "eligibility", "requirements", "contract",
+                "fees", "termination", "complaints", "changes"):
+        values["terms"][key] = "Treść kontrolna " + key
+    monkeypatch.setenv("APP_ENV", "user")
+    monkeypatch.setenv("DATABASE_URL", os.environ["PRIVACY_TEST_DATABASE_URL"])
     path.write_text(json.dumps(values))
     monkeypatch.setenv("PRIVACY_MODE", "approved")
     monkeypatch.setenv("PRIVACY_CONFIG", str(path))
     return path
 
 
-def decision(client, h, scope, choice, version="test-v1"):
+def decision(client, h, scope, choice, version=None):
+    version = version or client.get("/auth/privacy").json()["version"]
     return client.post("/auth/consents", headers=h, json={
         "scope": scope, "decision": choice, "version": version,
     }).status_code
@@ -99,6 +111,7 @@ def decision(client, h, scope, choice, version="test-v1"):
 def test_draft_is_public_without_consent(client, register_verified):
     doc = client.get("/auth/privacy").json()
     assert not doc["approved"] and not doc["purposes"]
+    assert not doc["terms"]["approved"] and "terms.provider" in doc["terms"]["sections"]["Usługodawca"]
     assert "controller" in doc["sections"]["Kto odpowiada za dane"]
     register_verified(CREDENTIALS)
     assert decision(client, headers(login(client)), "journal", "grant") == 409
@@ -107,7 +120,8 @@ def test_draft_is_public_without_consent(client, register_verified):
 def test_consent_scope_versions_and_erasure(pg, client, approved, register_verified, valid_activity):
     register_verified(CREDENTIALS)
     h = headers(login(client))
-    assert client.get("/auth/privacy").json()["version"] == "test-v1"
+    old = client.get("/auth/privacy").json()["version"]
+    assert old.startswith("test-v1-")
     assert client.get("/statistics", headers=h).status_code == 403
     assert decision(client, h, "journal", "refuse") == 204
     assert client.post("/activities", headers=h, json=valid_activity).status_code == 403
@@ -122,10 +136,11 @@ def test_consent_scope_versions_and_erasure(pg, client, approved, register_verif
     assert client.post("/recommendations/generate", headers=h).status_code == 403
     assert len(client.get("/activities", headers=h).json()) == 1
     assert decision(client, h, "recommendations", "grant") == 204
+    policy.cache_clear()
     approved.write_text(approved.read_text().replace("test-v1", "test-v2"))
     assert client.get("/activities", headers=h).status_code == 403
-    assert decision(client, h, "journal", "grant") == 409
-    assert decision(client, h, "journal", "withdraw", "test-v2") == 204
+    assert decision(client, h, "journal", "grant", old) == 409
+    assert decision(client, h, "journal", "withdraw") == 204
     assert not pg.scalar(sa.select(ActivityEntry))
     assert client.get("/statistics", headers=h).status_code == 403
     state = client.get("/auth/consents", headers=h).json()["decisions"]
@@ -222,7 +237,7 @@ def test_retention_only_approved_data(pg, client, register_verified):
 
 
 def test_production_requires_complete_approval(monkeypatch, tmp_path):
-    from app.core.privacy import policy
+    monkeypatch.setenv("APP_ENV", "user")
     monkeypatch.setenv("PRIVACY_MODE", "approved")
     path = tmp_path / "incomplete.json"
     path.write_text('{"approved": true}')
@@ -251,3 +266,121 @@ def test_google_attempt_bound_to_original_session(client, provider):
     data = {**google_proof(attempt, returned), "confirmation":"DELETE"}
     assert client.post("/auth/google/delete/finish", headers=other, json=data).status_code == 410
     assert client.get("/auth/me", headers=h).status_code == 200
+
+
+def test_deployment_matrix(monkeypatch, approved):
+    from itertools import product
+    for env, mode, path in product(
+        (None, "", "demo", "user", "other"),
+        (None, "", "approved", "synthetic", "other"),
+        (None, "", str(approved)),
+    ):
+        for k, v in (("APP_ENV", env), ("PRIVACY_MODE", mode), ("PRIVACY_CONFIG", path)):
+            if v is None:
+                monkeypatch.delenv(k, raising=False)
+            else:
+                monkeypatch.setenv(k, v)
+        monkeypatch.setenv("DATABASE_URL", "postgresql://127.0.0.1/synthetic"
+                           if env == "demo" else os.environ["PRIVACY_TEST_DATABASE_URL"])
+        policy.cache_clear()
+        if (env, mode, path) == ("demo", "synthetic", None):
+            assert policy() is None
+        elif (env, mode, path) == ("user", "approved", str(approved)):
+            assert policy().terms.approved
+        else:
+            with pytest.raises(RuntimeError):
+                policy()
+
+
+def test_no_demo_on_non_demo_database(monkeypatch):
+    for url in ("postgresql://127.0.0.1/activity_app", "postgresql://remote/synthetic",
+                "postgresql://127.0.0.1/synthetic?dbname=activity_app"):
+        monkeypatch.setenv("DATABASE_URL", url)
+        with pytest.raises(RuntimeError, match="isolated"):
+            policy()
+
+
+def test_approved_rejects_missing_or_draft_fields(approved):
+    original = approved.read_text()
+    for nested in (False, True):
+        fields = json.loads(original)
+        for key in (fields["terms"] if nested else fields):
+            for value in (None, "", "  ", "[do uzupełnienia]", "TODO"):
+                data = json.loads(original)
+                target = data["terms"] if nested else data
+                if value is None:
+                    del target[key]
+                else:
+                    target[key] = value
+                approved.write_text(json.dumps(data))
+                with pytest.raises(RuntimeError, match="Incomplete"):
+                    policy()
+    for field, value in (("approved", False), ("approved", 1), ("published", "2999-01-01"),
+                         ("version", "projekt-2"), ("version", "draft-1"),
+                         ("contact", "bad"), ("contact", "demo@example.com"),
+                         ("withdrawal", "keep"), ("health_basis", "other")):
+        data = json.loads(original)
+        data[field] = value
+        approved.write_text(json.dumps(data))
+        with pytest.raises(RuntimeError, match="Incomplete"):
+            policy()
+    for key, value in (("approved", False), ("version", "projekt-1")):
+        data = json.loads(original)
+        data["terms"][key] = value
+        approved.write_text(json.dumps(data))
+        with pytest.raises(RuntimeError, match="Incomplete"):
+            policy()
+    approved.write_text("{")
+    with pytest.raises(RuntimeError, match="Incomplete"):
+        policy()
+    approved.unlink()
+    with pytest.raises(RuntimeError, match="Incomplete"):
+        policy()
+
+
+def test_public_documents_match_account_and_pin_content(client, approved, register_verified):
+    register_verified(CREDENTIALS)
+    h = headers(login(client))
+    initial = client.get("/auth/privacy").json()
+    assert initial["approved"] and initial["terms"]["approved"]
+    assert initial["terms"]["version"].startswith("reg-1-")
+    assert initial["contact"] in initial["terms"]["sections"]["Usługodawca"]
+    assert initial["terms"] == client.get("/auth/consents", headers=h).json()["terms"]
+    assert decision(client, h, "journal", "grant") == 204
+    data = json.loads(approved.read_text())
+    data["terms"]["changes"] = "Zmiana warunków usługi"
+    approved.write_text(json.dumps(data))
+    assert client.get("/auth/privacy").json() == initial  # restart required
+    policy.cache_clear()
+    current = client.get("/auth/privacy").json()
+    assert current["terms"]["version"] != initial["terms"]["version"]
+    assert current["version"] == initial["version"]
+    data["retention"] = "Zmienione kryterium usuwania"
+    approved.write_text(json.dumps(data))
+    policy.cache_clear()
+    assert client.get("/auth/privacy").json()["version"] != initial["version"]
+    assert client.get("/activities", headers=h).status_code == 403
+    assert decision(client, h, "journal", "grant", initial["version"]) == 409
+
+
+def test_user_startup_and_no_silent_fallback(monkeypatch, approved):
+    import subprocess
+    import sys
+
+    def boot():
+        return subprocess.run(
+            [sys.executable, "-B", "-c", "from app.main import app"],
+            capture_output=True, timeout=30,
+        )
+
+    assert boot().returncode == 0
+    monkeypatch.setenv("DATABASE_URL", "postgresql://127.0.0.1/activity_defense")
+    assert b"separate PostgreSQL" in boot().stderr
+    monkeypatch.setenv("DATABASE_URL", os.environ["PRIVACY_TEST_DATABASE_URL"])
+    monkeypatch.delenv("PRIVACY_CONFIG")
+    monkeypatch.delenv("PRIVACY_MODE")
+    assert b"Invalid privacy deployment mode" in boot().stderr
+    monkeypatch.setenv("PRIVACY_MODE", "synthetic")
+    assert b"Invalid privacy deployment mode" in boot().stderr
+    monkeypatch.setenv("APP_ENV", "demo")
+    assert b"isolated local demo" in boot().stderr

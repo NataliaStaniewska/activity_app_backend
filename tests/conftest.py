@@ -5,6 +5,10 @@ from secrets import token_urlsafe
 
 os.environ.setdefault("DATABASE_URL", "sqlite+pysqlite:///:memory:")
 
+os.environ["APP_ENV"] = "demo"
+os.environ["PRIVACY_MODE"] = "synthetic"
+os.environ.pop("PRIVACY_CONFIG", None)
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
